@@ -20,7 +20,6 @@ import {
 import { ResidentAgent, type AgentHost } from "./agent.js";
 import { AgentScheduler, type Wake } from "./scheduler.js";
 import { cleanDialogue } from "./voice.js";
-import type { InferenceProvider } from "@oddhaven/shared";
 import {
   advanceWalk,
   startWalk,
@@ -38,10 +37,10 @@ import {
 import type { ServerWebSocket } from "bun";
 import { join } from "node:path";
 import { loadConfig, type ServerConfig } from "./config.js";
-import { createProvider } from "./providers/index.js";
-import townJson from "./data/town.json";
-import residentsJson from "./data/residents.json";
-import mysteryJson from "./data/arthur-bell.json";
+import { ModelProvider } from "./model.js";
+import townJson from "../../client/public/assets/town.json";
+import residentsJson from "../../shared/src/data/residents.json";
+import mysteryJson from "../../engine/src/data/arthur-bell.json";
 
 // ---------------------------------------------------------------- data schemas
 
@@ -243,7 +242,9 @@ export class Game {
   private readonly mapSignatureValue: string;
   private readonly spawnTile: [number, number];
 
-  constructor(config: ServerConfig = loadConfig(), provider?: InferenceProvider) {
+  private running = false;
+
+  constructor(config: ServerConfig = loadConfig()) {
     this.config = config;
     this.map = loadTiledMap(townJson);
     this.mapSignatureValue = this.computeMapSignature();
@@ -271,7 +272,7 @@ export class Game {
       startGameMinutes: 7 * 60,
       store: this.store,
     });
-    this.provider = new TownInference(provider ?? createProvider(config), config.maxConcurrency, () => this.world.clock.currentGameMinutes);
+    this.provider = new TownInference(new ModelProvider(config), config.maxConcurrency, () => this.world.clock.currentGameMinutes);
 
     const spawn = nearestWalkableTile(this.map, 38, 65) ?? [38, 65];
     this.spawnTile = spawn;
@@ -632,6 +633,7 @@ export class Game {
   }
 
   start(): void {
+    this.running = true;
     setInterval(() => this.advance(50), 50);
     setTimeout(() => void this.runDirector(), 2500);
   }
@@ -658,7 +660,7 @@ export class Game {
     this.updateCommitments();
     this.maybeIntentionHeartbeat(realMs);
     this.updateIntentions();
-    this.scheduler.pump();
+    if (this.running) this.scheduler.pump();
     this.advanceCase();
 
     this.saveAccum += realMs;

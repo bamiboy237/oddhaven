@@ -1,4 +1,3 @@
-import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import type {
   CompletionRequest,
@@ -7,7 +6,7 @@ import type {
   TokenUsage,
 } from "@oddhaven/shared";
 
-interface FireworksResponse {
+interface ChatResponse {
   model?: string;
   choices?: Array<{ message?: { content?: string | null }; finish_reason?: string }>;
   usage?: {
@@ -19,48 +18,48 @@ interface FireworksResponse {
   error?: { message?: string };
 }
 
-export interface FireworksOptions {
-  apiKey: string;
+export interface ModelOptions {
+  apiKey?: string;
   model: string;
   embeddingModel?: string;
-  baseUrl?: string;
+  baseUrl: string;
+  jsonMode?: "schema" | "object";
+  reasoningEffort?: "none" | "low" | "medium" | "high";
   timeoutMs?: number;
 }
 
-/** Fireworks inference through the OpenAI-compatible endpoint. The Nexus
- * router ("nexus") resolves to the newest served DeepSeek flash model with
- * ultra-fast serving. Structured requests use JSON Schema derived from the
- * caller's Zod schema and are validated again on return. */
-export class FireworksProvider implements InferenceProvider {
-  readonly name = "fireworks";
+/** Shared adapter for OpenAI-compatible chat and optional embeddings. */
+export class ModelProvider implements InferenceProvider {
+  readonly name = "openai-compatible";
+  readonly embed?: InferenceProvider["embed"];
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
+  private readonly headers: Record<string, string>;
 
-  constructor(private readonly options: FireworksOptions) {
-    this.baseUrl = options.baseUrl ?? "https://api.fireworks.ai/inference/v1";
+  constructor(private readonly options: ModelOptions) {
+    this.baseUrl = options.baseUrl.replace(/\/+$/, "");
     this.timeoutMs = options.timeoutMs ?? 30_000;
+    this.headers = { "Content-Type": "application/json" };
+    if (options.apiKey) this.headers.Authorization = `Bearer ${options.apiKey}`;
+    if (options.embeddingModel) this.embed = (texts) => this.embedTexts(texts, options.embeddingModel!);
   }
 
-  async embed(texts: string[]): Promise<number[][]> {
+  private async embedTexts(texts: string[], model: string): Promise<number[][]> {
     if (texts.length === 0) return [];
     const response = await fetch(`${this.baseUrl}/embeddings`, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${this.options.apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: this.headers,
       body: JSON.stringify({
-        model: this.options.embeddingModel ?? "nomic-ai/nomic-embed-text-v1.5",
+        model,
         input: texts,
       }),
       signal: AbortSignal.timeout(this.timeoutMs),
     });
-    const text = await response.text();
-    if (!response.ok) {
-      throw new Error(`Fireworks embeddings ${response.status}: ${text.slice(0, 240)}`);
-    }
-    const json = JSON.parse(text) as { data?: Array<{ embedding?: number[] }> };
-    return (json.data ?? []).map((entry) => entry.embedding ?? []);
+    if (!response.ok) throw new Error(`Embeddings HTTP ${response.status}.`);
+    const json = await response.json() as { data?: Array<{ index?: number; embedding?: number[] }> };
+    return (json.data ?? [])
+      .slice().sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+      .map((entry) => entry.embedding ?? []);
   }
 
   async stream(
@@ -78,21 +77,18 @@ export class FireworksProvider implements InferenceProvider {
       stream: true,
       stream_options: { include_usage: true },
     };
-    if (request.reasoningEffort) body.reasoning_effort = request.reasoningEffort;
+    if (request.reasoningEffort && this.options.reasoningEffort) body.reasoning_effort = request.reasoningEffort;
 
     const startedAt = Date.now();
     const response = await fetch(`${this.baseUrl}/chat/completions`, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${this.options.apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: this.headers,
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(this.timeoutMs),
     });
     if (!response.ok || !response.body) {
       throw new Error(
-        `Fireworks stream ${response.status} for ${request.label}: ${(await response.text()).slice(0, 300)}`,
+        `Model stream HTTP ${response.status} for ${request.label}.`,
       );
     }
 
@@ -107,8 +103,7 @@ export class FireworksProvider implements InferenceProvider {
 
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      buffer += done ? decoder.decode() + "\n" : decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");
       buffer = lines.pop() ?? "";
       for (const line of lines) {
@@ -138,7 +133,9 @@ export class FireworksProvider implements InferenceProvider {
           costUsd = json.usage.cost ?? costUsd;
         }
       }
+      if (done) break;
     }
+    if (!full.trim()) throw new Error(`Model stream was empty for ${request.label}.`);
 
     return {
       value: full,
@@ -163,21 +160,19 @@ export class FireworksProvider implements InferenceProvider {
         max_tokens: maxTokens,
         temperature: request.temperature ?? 0.7,
       };
-      if (request.reasoningEffort) {
+      if (request.reasoningEffort && this.options.reasoningEffort) {
         body.reasoning_effort = request.reasoningEffort;
       }
 
       if (request.responseSchema) {
-        body.response_format = {
-          type: "json_schema",
-          json_schema: {
-            name: "response",
-            schema: zodToJsonSchema(request.responseSchema, {
-              target: "jsonSchema7",
-              $refStrategy: "none",
-            }),
-          },
-        };
+        const schema = zodToJsonSchema(request.responseSchema, { target: "jsonSchema7", $refStrategy: "none" });
+        if (this.options.jsonMode === "object") {
+          body.response_format = { type: "json_object" };
+          const messages = body.messages as Array<{ role: string; content: string }>;
+          messages[0]!.content += `\nRespond with a JSON object matching this schema: ${JSON.stringify(schema)}`;
+        } else {
+          body.response_format = { type: "json_schema", json_schema: { name: "response", schema } };
+        }
       }
 
       const startedAt = Date.now();
@@ -185,16 +180,13 @@ export class FireworksProvider implements InferenceProvider {
       try {
         response = await fetch(`${this.baseUrl}/chat/completions`, {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${this.options.apiKey}`,
-            "Content-Type": "application/json",
-          },
+          headers: this.headers,
           body: JSON.stringify(body),
           signal: AbortSignal.timeout(this.timeoutMs),
         });
       } catch (error) {
         throw new Error(
-          `Fireworks request failed for ${request.label}: ${(error as Error).message}`,
+          `Model endpoint request failed for ${request.label}: ${(error as Error).message}`,
         );
       }
       const latencyMs = Date.now() - startedAt;
@@ -202,21 +194,25 @@ export class FireworksProvider implements InferenceProvider {
 
       if (!response.ok) {
         throw new Error(
-          `Fireworks ${response.status} for ${request.label}: ${text.slice(0, 300)}`,
+          `Model endpoint HTTP ${response.status} for ${request.label}.`,
         );
       }
 
-      let json: FireworksResponse;
+      let json: ChatResponse;
       try {
-        json = JSON.parse(text) as FireworksResponse;
+        json = JSON.parse(text) as ChatResponse;
       } catch {
-        throw new Error(`Fireworks returned non-JSON for ${request.label}.`);
+        throw new Error(`Model endpoint returned non-JSON for ${request.label}.`);
       }
 
       const choice = json.choices?.[0];
       const content = choice?.message?.content;
+      if (choice?.finish_reason === "length" && request.responseSchema && attempt === 0) {
+        maxTokens = Math.max(maxTokens, Math.min(maxTokens * 3, 2400));
+        continue;
+      }
       if (typeof content !== "string" || content.length === 0) {
-        throw new Error(`Fireworks returned no content for ${request.label}.`);
+        throw new Error(`Model endpoint returned no content for ${request.label}.`);
       }
 
       const usage: TokenUsage = {
@@ -236,26 +232,25 @@ export class FireworksProvider implements InferenceProvider {
       try {
         parsed = JSON.parse(content);
       } catch {
-        lastError = `malformed JSON: ${content.slice(0, 200)}`;
-        if (choice?.finish_reason === "length" && attempt === 0) {
-          maxTokens = Math.min(maxTokens * 3, 2400);
-          continue;
-        }
+        lastError = "malformed JSON";
+        if (attempt === 0 && this.options.jsonMode === "object") continue;
         throw new Error(
-          `Fireworks returned malformed JSON for ${request.label}: ${lastError}`,
+          `Model endpoint returned malformed JSON for ${request.label}: ${lastError}`,
         );
       }
       const result = request.responseSchema.safeParse(parsed);
       if (!result.success) {
+        lastError = "schema mismatch";
+        if (attempt === 0 && this.options.jsonMode === "object") continue;
         throw new Error(
-          `Fireworks returned schema-invalid output for ${request.label}: ${result.error.message}`,
+          `Model endpoint returned schema-invalid output for ${request.label}: ${result.error.message}`,
         );
       }
       return { value: result.data as T, usage, rawText: content };
     }
 
     throw new Error(
-      `Fireworks returned no usable output for ${request.label}: ${lastError}`,
+      `Model endpoint returned no usable output for ${request.label}: ${lastError}`,
     );
   }
 }

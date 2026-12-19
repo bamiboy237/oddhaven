@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { rmSync } from "node:fs";
 import { WorldStore } from "@oddhaven/engine";
 import { Game } from "../src/game.js";
-import { MockProvider } from "../src/providers/mock.js";
 import type { ServerConfig } from "../src/config.js";
 
 type TownJson = {
@@ -13,7 +12,7 @@ type TownJson = {
 };
 
 const town = (await Bun.file("packages/client/public/assets/town.json").json()) as TownJson;
-const roster = (await Bun.file("packages/server/src/data/residents.json").json()) as {
+const roster = (await Bun.file("packages/shared/src/data/residents.json").json()) as {
   households: Array<{ homeLocationId: string }>;
   residents: Array<{ id: string; homeLocationId: string; workplaceLocationId: string }>;
 };
@@ -36,14 +35,6 @@ function walkable(map: TownJson): (x: number, y: number) => boolean {
 }
 
 describe("map integration", () => {
-  test("the client, shared and server map copies agree", async () => {
-    const client = await Bun.file("packages/client/public/assets/town.json").json();
-    const shared = await Bun.file("packages/shared/src/data/town.json").json();
-    const server = await Bun.file("packages/server/src/data/town.json").json();
-    expect(shared).toEqual(client);
-    expect(server).toEqual(client);
-  });
-
   test("required layers and the 32px tileset are present", () => {
     const names = town.layers.map((layer) => layer.name);
     for (const required of ["ground", "decor", "collision", "places"]) {
@@ -126,13 +117,13 @@ describe("saved state safety", () => {
     store.close();
 
     const config: ServerConfig = {
-      provider: "mock",
-      model: "mock",
+      baseUrl: "http://127.0.0.1:1",
+      model: "unused",
       maxConcurrency: 1,
       reasoningEffort: "none",
       dbPath,
     };
-    const game = new Game(config, new MockProvider());
+    const game = new Game(config);
     const state = game.devState() as {
       player: { tile: [number, number]; locationId: string };
       residents: Array<{ id: string; location: string }>;

@@ -621,10 +621,10 @@ export function TitleScreen(props: {
   return (
     <div className="title-screen">
       <div className="title-inner">
-        <div className="title-mark">A living town</div>
+        <div className="title-mark">Oregon, 1988</div>
         <h1 className="title-name">ODDHAVEN</h1>
         <p className="title-sub">
-          You inherited a house between a lake and a forest. The town has its own account of what happened here.
+          You’ve inherited a house in Oddhaven. Arthur Bell is missing.
         </p>
         <form
           className="title-form"
@@ -648,7 +648,7 @@ export function TitleScreen(props: {
             ? "Click a resident to talk · J journal · M map · T watch · R radio"
             : props.status === "connecting"
               ? "Connecting to the town…"
-              : "The town is not answering. Start the server, then enter."}
+              : "Can’t connect to the game server. Start it and try again."}
         </div>
       </div>
     </div>
@@ -1180,13 +1180,12 @@ export function Onboarding(props: { onClose: () => void }) {
     <div className="onboarding">
       <div className="onboarding-card">
         <div className="title-mark">Oddhaven</div>
-        <h2>Your first days</h2>
+        <h2>Getting around</h2>
         <p>
-          You inherited a house between the lake and the forest. The town has its own account of what happened here.
-          Nothing obliges you to investigate.
+          Ask around about Arthur or spend some time exploring. Use your journal to keep track of what you find.
         </p>
         <ul>
-          <li>Talk to someone. Click a resident, then choose Reply.</li>
+          <li>Click a resident, then choose Talk.</li>
           <li>Look closely. Use the Look button where you stand, or /inspect.</li>
           <li>Keep the journal. Press J; link evidence and write a theory.</li>
           <li>Tune the radio. Press R; 91.7 FM carries the town's news.</li>

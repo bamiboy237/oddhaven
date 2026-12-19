@@ -1,9 +1,5 @@
 import type { z } from "zod";
 
-/** Provider-agnostic inference interface. Fireworks and DeepSeek implement the
- * same contract; the engine never knows which one is configured. Keys stay on
- * the server. */
-
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;

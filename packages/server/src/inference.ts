@@ -1,5 +1,4 @@
 import type { CompletionRequest, CompletionResult, InferenceProvider } from "@oddhaven/shared";
-import { embedLocal } from "./localEmbeddings.js";
 
 type Work = { label: string; priority: number; begin: () => void };
 
@@ -14,39 +13,13 @@ export class TownInference implements InferenceProvider {
   readonly history: { actor: string; at: number; latencyMs: number; tokens: number; action: string }[] = [];
   private readonly running = new Set<string>();
   private readonly queue: Work[] = [];
-  private apiEmbeddings: boolean;
 
   constructor(private base: InferenceProvider, private limit: number, private now: () => number) {
     this.name = base.name;
-    this.apiEmbeddings = Boolean(base.embed);
     if (base.stream) {
       this.stream = (request, delta) => this.schedule(request, () => base.stream!(request, delta));
     }
-    this.embed = async (texts) => {
-      const startedAt = Date.now();
-      try {
-        if (base.embed && this.apiEmbeddings) {
-          try {
-            const vectors = await base.embed(texts);
-            if (vectors.length === texts.length && vectors.every((vector) => vector.length > 0)) {
-              this.metrics.calls++;
-              this.metrics.lastLatencyMs = Date.now() - startedAt;
-              return vectors;
-            }
-          } catch {
-            // The Nexus plan does not include embeddings. Use the local model.
-            this.apiEmbeddings = false;
-          }
-        }
-        const vectors = await embedLocal(texts);
-        this.metrics.calls++;
-        this.metrics.lastLatencyMs = Date.now() - startedAt;
-        return vectors;
-      } catch (error) {
-        this.metrics.errors++;
-        throw error;
-      }
-    };
+    if (base.embed) this.embed = (texts) => base.embed!(texts);
   }
 
   complete<T>(request: CompletionRequest<T>) {

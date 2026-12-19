@@ -9,7 +9,7 @@ import { formatClock } from "@oddhaven/shared";
 import { WorldStore } from "./persistence/db.js";
 import { loadTiledMap } from "./map.js";
 import { World } from "./world.js";
-import mapJson from "../../shared/src/data/town.json";
+import mapJson from "../../client/public/assets/town.json";
 import townJson from "../../shared/src/data/residents.json";
 import mysteryJson from "./data/arthur-bell.json";
 import { join } from "node:path";

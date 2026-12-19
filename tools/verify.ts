@@ -3,7 +3,7 @@ import { mysterySchema, validateMysteryGraph } from "../packages/shared/src/inde
 const mystery = await Bun.file("packages/engine/src/data/arthur-bell.json").json();
 const parsed = mysterySchema.parse(mystery);
 console.log("graph problems:", JSON.stringify(validateMysteryGraph(parsed)));
-const roster = await Bun.file("packages/server/src/data/residents.json").json();
+const roster = await Bun.file("packages/shared/src/data/residents.json").json();
 const clueIds = new Set(parsed.clues.map((c) => c.id));
 const bad = roster.residents.flatMap((r) => r.knowledge.filter((k) => !clueIds.has(k)).map((k) => r.id + ":" + k));
 console.log("unknown clue refs:", JSON.stringify(bad));

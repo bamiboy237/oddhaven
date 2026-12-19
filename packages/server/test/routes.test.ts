@@ -6,9 +6,9 @@ import {
   loadTiledMap,
   nearestWalkableTile,
 } from "@oddhaven/engine";
-import townJson from "../src/data/town.json";
-import residentsJson from "../src/data/residents.json";
-import mysteryJson from "../src/data/arthur-bell.json";
+import townJson from "../../client/public/assets/town.json";
+import residentsJson from "../../shared/src/data/residents.json";
+import mysteryJson from "../../engine/src/data/arthur-bell.json";
 
 type TownJson = {
   width: number;

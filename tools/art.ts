@@ -39,9 +39,7 @@ export async function generateArt(places: {name: string}[]) {
       throw new Error("Invalid tile in " + layer.name);
     }
   }
-  for (const folder of ["client/public/assets", "shared/src/data", "server/src/data"]) {
-    await Bun.write(join(root, "packages", folder, "town.json"), json);
-  }
+  await Bun.write(join(root, "packages/client/public/assets/town.json"), json);
   console.log(locations.length, "destinations reachable,", seen.size, "connected footpath tiles");
 }
 
