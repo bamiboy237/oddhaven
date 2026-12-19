@@ -21,3 +21,6 @@ screenshots/*.png
 !screenshots/26-town-overview.png
 !screenshots/24-cafe-crowd.png
 !screenshots/27-conversation-chips.png
+
+# Internal docs stay local.
+ARCHITECTURE.md
