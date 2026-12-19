@@ -969,7 +969,7 @@ export class Game {
       const knowledgeLines = knowledge.length
         ? knowledge.map((clue) => {
             const secret = SECRET_CLUES.has(clue.id);
-            return `- [${clue.id}] ${clue.reveals}${secret ? " (you are guarding this; disclose only if pressed with evidence or you deeply trust the player)" : ""}`;
+            return `- [${clue.id}] ${clue.description}${secret ? " (you are guarding this; disclose only if pressed with evidence or you deeply trust the player)" : ""}`;
           }).join("\n")
         : "- You know nothing specific about Arthur Bell's movements.";
       const secrets = trust > 0.45 && raw.secrets.length
@@ -1006,8 +1006,10 @@ export class Game {
       const agent = this.agents.get(residentId);
       const caseContext = [
         `You are at ${locationLabel} at ${time}.${nearby.length ? ` Nearby: ${nearby.join(", ")}.` : ""}`,
-        "Your direct knowledge of Arthur Bell follows. You also remember accounts told to you, but you cannot vouch for their truth:",
+        `Your standing account of Arthur Bell: ${raw.belief}`,
+        "Case record: these are the only details you may present as firsthand knowledge. A story you have repeated is not a sighting.",
         knowledgeLines,
+        "For a question about Arthur, answer from your standing account, these case facts, or a named source you heard it from. Do not invent another encounter, date, place, object or conversation. If the question asks for something not in the record, stop at what you know. You can be evasive without adding a detail.",
         "Secrets you keep (never state them outright unless the story forces you):",
         secrets,
         ...this.life.accounts.filter(a => a.listener === residentId).slice(-3).map(a =>
@@ -1025,7 +1027,7 @@ export class Game {
         memories,
       ];
       const context = agent
-        ? await agent.buildSystem(caseContext.join("\n"), text, [], { revealSecrets: trust > 0.45, speechTask: true })
+        ? await agent.buildSystem(caseContext.join("\n"), text, [], { revealSecrets: trust > 0.45, speechTask: true, dontWaitForIdentity: true })
         : [
             `You are ${raw.name}, ${raw.role} in Oddhaven, a small lake town in 1988. Season: ${this.season}.`,
             `Personality: ${raw.personality}`,

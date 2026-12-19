@@ -490,9 +490,11 @@ export class ResidentAgent {
     task: string,
     query: string,
     extra: string[] = [],
-    options: { revealSecrets?: boolean; speechTask?: boolean } = {},
+    options: { revealSecrets?: boolean; speechTask?: boolean; dontWaitForIdentity?: boolean } = {},
   ): Promise<string> {
-    const identity = await this.ensureIdentity();
+    const identity = options.dontWaitForIdentity
+      ? this.host.life.identities[this.id] ?? this.fallbackIdentity()
+      : await this.ensureIdentity();
     const authored = this.authored;
     const memories = await this.memoryBlock(query);
     const name = authored?.name ?? this.id;
