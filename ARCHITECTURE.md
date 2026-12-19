@@ -1,9 +1,5 @@
 # Oddhaven architecture
 
-This document describes the running system. The design intent lives in a local
-design document that is not part of this repo. Where the build is still
-partial, this document says so.
-
 ## Invariants
 
 - The server owns one authoritative town. The browser is a view and an input
@@ -326,8 +322,6 @@ The event history in SQLite is the replay and provenance record. Every event is
 stored before subscribers see it.
 
 ## Known gaps
-
-These are real and tracked, not hidden:
 
 - Interruptions during a model turn are limited to the busy flag; there is no
   partial-response interruption protocol.

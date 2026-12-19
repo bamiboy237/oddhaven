@@ -73,9 +73,7 @@ The town is a single stateful process: one WebSocket server, one SQLite save. Th
 
 ## Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): the event bus, scheduler, agent design, memory retrieval, voice prompting, persistence and known gaps.
-
-The full design document stays local to the authors and is not part of this repo.
+- [ARCHITECTURE.md](ARCHITECTURE.md): the event bus, scheduler, agent design, memory retrieval, voice prompting and persistence.
 
 ## License
 
