@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.DS_Store
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local design doc. Stays on this machine, out of any published repo.
+LIVING_WORLD.md
+backups/
+
+# Pitch deck and script stay local.
+presentation/
+
+# Local captures. The README uses only the shots kept in git.
+screenshots/*.mp4
+screenshots/*.png
+!screenshots/26-town-overview.png
+!screenshots/24-cafe-crowd.png
+!screenshots/27-conversation-chips.png

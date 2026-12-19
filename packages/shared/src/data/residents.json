@@ -1,0 +1,3193 @@
+{
+  "note": "Authored cast: 50 residents across 20 households. Routines are minute-of-day slots; a 'to' earlier than 'from' wraps past midnight. knowledge lists the clue ids this resident can speak to.",
+  "households": [
+    {
+      "id": "hh-voss",
+      "members": [
+        "eleanor-voss"
+      ],
+      "homeLocationId": "house-01",
+      "sharedHistory": "The Voss family has kept the library for three generations. Eleanor's grandmother indexed the county record copies that still sit by the window."
+    },
+    {
+      "id": "hh-reed",
+      "members": [
+        "james-reed",
+        "cora-reed",
+        "eli-reed"
+      ],
+      "homeLocationId": "house-02",
+      "sharedHistory": "The Reeds have fished Mirror Lake for two generations. Their father never went near the north shore after 1962 and never said why."
+    },
+    {
+      "id": "hh-okafor",
+      "members": [
+        "june-okafor",
+        "emeka-okafor"
+      ],
+      "homeLocationId": "house-03",
+      "sharedHistory": "June bought the cafe with city savings eleven years ago. The whole town has an opinion about that."
+    },
+    {
+      "id": "hh-hale",
+      "members": [
+        "margaret-hale",
+        "walter-hale",
+        "martin-hale"
+      ],
+      "homeLocationId": "house-04",
+      "sharedHistory": "The Hales have run the post office since it was a counter in the general store. Mail secrets are family currency."
+    },
+    {
+      "id": "hh-whitlock",
+      "members": [
+        "dana-whitlock"
+      ],
+      "homeLocationId": "house-05",
+      "sharedHistory": "Dana took the sheriff job eight years ago after the previous sheriff retired very suddenly."
+    },
+    {
+      "id": "hh-pike",
+      "members": [
+        "rosalind-pike"
+      ],
+      "homeLocationId": "house-06",
+      "sharedHistory": "Rosalind rebuilt the lighthouse transmitter into a town station. Her late-night show has a dedicated if nervous following."
+    },
+    {
+      "id": "hh-ashby",
+      "members": [
+        "tom-ashby",
+        "nell-ashby",
+        "poppy-ashby"
+      ],
+      "homeLocationId": "house-07",
+      "sharedHistory": "The Ashby ovens have not gone cold since 1954. Tom knows everyone's breakfast order and most of their moods."
+    },
+    {
+      "id": "hh-marsh",
+      "members": [
+        "ida-marsh",
+        "gus-marsh",
+        "colin-marsh"
+      ],
+      "homeLocationId": "lighthouse",
+      "sharedHistory": "The Marsh family keeps the light. Ida works the clinic; Gus keeps the lamp turning; Colin carries both their habits."
+    },
+    {
+      "id": "hh-quill",
+      "members": [
+        "harold-quill",
+        "beatrice-quill",
+        "judith-quill"
+      ],
+      "homeLocationId": "house-09",
+      "sharedHistory": "The Quills have filed every town document since the war. Harold can find a deed from 1891 in under four minutes."
+    },
+    {
+      "id": "hh-fenn",
+      "members": [
+        "marcus-fenn",
+        "ada-fenn",
+        "silas-fenn",
+        "mabel-fenn"
+      ],
+      "homeLocationId": "house-10",
+      "sharedHistory": "The Fenns run the market and know what everyone eats, owes and avoids."
+    },
+    {
+      "id": "hh-dross",
+      "members": [
+        "vera-dross",
+        "otto-dross"
+      ],
+      "homeLocationId": "gatehouse",
+      "sharedHistory": "The Dross family tends the cemetery. Vera has buried most of the surnames on the hill and remembers all of them."
+    },
+    {
+      "id": "hh-tallow",
+      "members": [
+        "owen-tallow",
+        "ruth-tallow",
+        "rory-tallow"
+      ],
+      "homeLocationId": "house-12",
+      "sharedHistory": "Owen Tallow has driven or dispatched every bus out of Oddhaven for twenty-six years."
+    },
+    {
+      "id": "hh-mercer",
+      "members": [
+        "lyle-mercer",
+        "faye-mercer",
+        "wren-mercer"
+      ],
+      "homeLocationId": "observatory",
+      "sharedHistory": "The Mercers keep the observatory. Lyle logs the sky; Faye repairs the books; Wren draws what she sees."
+    },
+    {
+      "id": "hh-sable",
+      "members": [
+        "nadia-sable",
+        "jonah-pike",
+        "bram-kettle",
+        "elise-marrow",
+        "tobias-renn",
+        "mona-quist"
+      ],
+      "homeLocationId": "boarding-house",
+      "sharedHistory": "The boarding house takes in seasonal workers and anyone the town has not decided about yet."
+    },
+    {
+      "id": "hh-ostrander",
+      "members": [
+        "helen-ostrander"
+      ],
+      "homeLocationId": "house-13",
+      "sharedHistory": "Helen Ostrander has been the town hall's memory for eighteen years and its conscience for none of them."
+    },
+    {
+      "id": "hh-vane",
+      "members": [
+        "curtis-vane",
+        "dorothy-vane",
+        "lucy-vane"
+      ],
+      "homeLocationId": "house-14",
+      "sharedHistory": "Curtis Vane drives the county bus. Dorothy keeps the house and the gossip; Lucy keeps the cafe tables."
+    },
+    {
+      "id": "hh-rusk",
+      "members": [
+        "alma-rusk"
+      ],
+      "homeLocationId": "house-15",
+      "sharedHistory": "Alma Rusk was the librarian before Eleanor and has never quite left the building."
+    },
+    {
+      "id": "hh-hollis",
+      "members": [
+        "ned-hollis"
+      ],
+      "homeLocationId": "house-16",
+      "sharedHistory": "Ned Hollis fishes alone and talks to the lake more than to people."
+    },
+    {
+      "id": "hh-tern",
+      "members": [
+        "sarah-tern",
+        "fern-dunne",
+        "ivy-dunne"
+      ],
+      "homeLocationId": "house-08",
+      "sharedHistory": "Sarah Tern cooks at the cafe and takes in sewing on the side. Her sister Fern sells flowers from a cart."
+    },
+    {
+      "id": "hh-wex",
+      "members": [
+        "milo-wex",
+        "greta-wex",
+        "tad-wex"
+      ],
+      "homeLocationId": "house-11",
+      "sharedHistory": "Milo Wex cuts keys and opens locks for a town that mostly leaves its doors unlocked anyway."
+    }
+  ],
+  "residents": [
+    {
+      "id": "eleanor-voss",
+      "name": "Eleanor Voss",
+      "role": "Head librarian",
+      "personality": "Precise, guarded, protective of old decencies. Warms slowly.",
+      "backstory": "Born here, left for university, came back when her mother's hands failed. Nineteen years at the library.",
+      "householdId": "hh-voss",
+      "homeLocationId": "house-01",
+      "workplaceLocationId": "library",
+      "appearance": 0,
+      "knowledge": [
+        "eleanor-departure-claim",
+        "library-key-ledger"
+      ],
+      "belief": "Arthur left town on Tuesday. That is what I have told people, and it is what I will keep telling them.",
+      "secrets": [
+        "Countersigned Arthur Bell's late archive key on his last Tuesday and has told no one."
+      ],
+      "routine": [
+        {
+          "from": 1324,
+          "to": 364,
+          "activity": "sleep",
+          "locationId": "house-01"
+        },
+        {
+          "from": 364,
+          "to": 454,
+          "activity": "morning at home",
+          "locationId": "house-01"
+        },
+        {
+          "from": 454,
+          "to": 694,
+          "activity": "morning shift",
+          "locationId": "library"
+        },
+        {
+          "from": 694,
+          "to": 754,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 754,
+          "to": 994,
+          "activity": "afternoon shift",
+          "locationId": "library"
+        },
+        {
+          "from": 994,
+          "to": 1054,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1054,
+          "to": 1234,
+          "activity": "evening at home",
+          "locationId": "house-01"
+        },
+        {
+          "from": 1234,
+          "to": 1324,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "james-reed",
+      "name": "James Reed",
+      "role": "Fisherman",
+      "personality": "Plainspoken, patient, watches the water more than the people.",
+      "backstory": "Third-generation fisherman on Mirror Lake. Out before dawn most days.",
+      "householdId": "hh-reed",
+      "homeLocationId": "house-02",
+      "workplaceLocationId": "pier",
+      "appearance": 1,
+      "knowledge": [
+        "james-wednesday-sighting"
+      ],
+      "belief": "I saw Arthur Wednesday evening on the north road. He waved me off. I did not think much of it until the talk started.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1223,
+          "to": 293,
+          "activity": "sleep",
+          "locationId": "house-02"
+        },
+        {
+          "from": 293,
+          "to": 653,
+          "activity": "morning catch",
+          "locationId": "pier"
+        },
+        {
+          "from": 653,
+          "to": 713,
+          "activity": "breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 713,
+          "to": 1013,
+          "activity": "afternoon nets",
+          "locationId": "pier"
+        },
+        {
+          "from": 1013,
+          "to": 1073,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 1073,
+          "to": 1223,
+          "activity": "evening at home",
+          "locationId": "house-02"
+        }
+      ]
+    },
+    {
+      "id": "cora-reed",
+      "name": "Cora Reed",
+      "role": "Market clerk",
+      "personality": "Brisk, friendly, repeats what she hears with improvements.",
+      "backstory": "James's sister. Runs the market counter and the town's fastest mouth.",
+      "householdId": "hh-reed",
+      "homeLocationId": "house-02",
+      "workplaceLocationId": "market",
+      "appearance": 2,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "Eleanor says Arthur left Tuesday. Everyone says it. It must be true.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1362,
+          "to": 402,
+          "activity": "sleep",
+          "locationId": "house-02"
+        },
+        {
+          "from": 402,
+          "to": 492,
+          "activity": "morning at home",
+          "locationId": "house-02"
+        },
+        {
+          "from": 492,
+          "to": 732,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 732,
+          "to": 792,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 792,
+          "to": 1032,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1032,
+          "to": 1092,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1092,
+          "to": 1272,
+          "activity": "evening at home",
+          "locationId": "house-02"
+        },
+        {
+          "from": 1272,
+          "to": 1362,
+          "activity": "evening walk",
+          "locationId": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "eli-reed",
+      "name": "Eli Reed",
+      "role": "Fisherman",
+      "personality": "Quiet, superstitious, avoids the north shore.",
+      "backstory": "Cousin of James. Keeps his father's rule about the north water without knowing why.",
+      "householdId": "hh-reed",
+      "homeLocationId": "house-02",
+      "workplaceLocationId": "pier",
+      "appearance": 3,
+      "knowledge": [],
+      "belief": "Arthur left town on Tuesday. That is the story everyone tells.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1208,
+          "to": 278,
+          "activity": "sleep",
+          "locationId": "house-02"
+        },
+        {
+          "from": 278,
+          "to": 638,
+          "activity": "morning catch",
+          "locationId": "pier"
+        },
+        {
+          "from": 638,
+          "to": 698,
+          "activity": "breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 698,
+          "to": 998,
+          "activity": "afternoon nets",
+          "locationId": "pier"
+        },
+        {
+          "from": 998,
+          "to": 1058,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 1058,
+          "to": 1208,
+          "activity": "evening at home",
+          "locationId": "house-02"
+        }
+      ]
+    },
+    {
+      "id": "june-okafor",
+      "name": "June Okafor",
+      "role": "Cafe owner",
+      "personality": "Warm, quick, remembers everyone's order and half their business.",
+      "backstory": "Moved from the city eleven years ago and bought the cafe on the square.",
+      "householdId": "hh-okafor",
+      "homeLocationId": "house-03",
+      "workplaceLocationId": "cafe",
+      "appearance": 4,
+      "knowledge": [
+        "cafe-tuesday-folder"
+      ],
+      "belief": "Arthur had a folder under his arm Tuesday morning and would not meet my eye. I have thought about that folder since.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1287,
+          "to": 297,
+          "activity": "sleep",
+          "locationId": "house-03"
+        },
+        {
+          "from": 297,
+          "to": 837,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 837,
+          "to": 897,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 897,
+          "to": 1137,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1137,
+          "to": 1287,
+          "activity": "evening at home",
+          "locationId": "house-03"
+        }
+      ]
+    },
+    {
+      "id": "emeka-okafor",
+      "name": "Emeka Okafor",
+      "role": "Mechanic",
+      "personality": "Dry, capable, allergic to drama.",
+      "backstory": "June's son. Fixes the bus, the tractors and, when asked nicely, the radio tower.",
+      "householdId": "hh-okafor",
+      "homeLocationId": "house-03",
+      "workplaceLocationId": "depot",
+      "appearance": 5,
+      "knowledge": [],
+      "belief": "Arthur left town on Tuesday. That is the story everyone tells.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1366,
+          "to": 406,
+          "activity": "sleep",
+          "locationId": "house-03"
+        },
+        {
+          "from": 406,
+          "to": 496,
+          "activity": "morning at home",
+          "locationId": "house-03"
+        },
+        {
+          "from": 496,
+          "to": 736,
+          "activity": "morning shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 736,
+          "to": 796,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 796,
+          "to": 1036,
+          "activity": "afternoon shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 1036,
+          "to": 1096,
+          "activity": "errands",
+          "locationId": "house-03"
+        },
+        {
+          "from": 1096,
+          "to": 1276,
+          "activity": "evening at home",
+          "locationId": "house-03"
+        },
+        {
+          "from": 1276,
+          "to": 1366,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "margaret-hale",
+      "name": "Margaret Hale",
+      "role": "Postmistress",
+      "personality": "Fussy, proper, treats the mail sack like a confessional.",
+      "backstory": "Born above the old post counter. Knows which envelopes in town matter.",
+      "householdId": "hh-hale",
+      "homeLocationId": "house-04",
+      "workplaceLocationId": "post-office",
+      "appearance": 6,
+      "knowledge": [
+        "undelivered-letter"
+      ],
+      "belief": "There is a letter in my drawer addressed to Arthur Bell. I will not be the one to open it.",
+      "secrets": [
+        "Has held an uncollected letter from the county recorder for over a week."
+      ],
+      "routine": [
+        {
+          "from": 1332,
+          "to": 372,
+          "activity": "sleep",
+          "locationId": "house-04"
+        },
+        {
+          "from": 372,
+          "to": 462,
+          "activity": "morning at home",
+          "locationId": "house-04"
+        },
+        {
+          "from": 462,
+          "to": 702,
+          "activity": "morning shift",
+          "locationId": "post-office"
+        },
+        {
+          "from": 702,
+          "to": 762,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 762,
+          "to": 1002,
+          "activity": "afternoon shift",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1002,
+          "to": 1062,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1062,
+          "to": 1242,
+          "activity": "evening at home",
+          "locationId": "house-04"
+        },
+        {
+          "from": 1242,
+          "to": 1332,
+          "activity": "evening walk",
+          "locationId": "pier"
+        }
+      ]
+    },
+    {
+      "id": "walter-hale",
+      "name": "Walter Hale",
+      "role": "Retired postman",
+      "personality": "Slow, courtly, remembers every route he ever walked.",
+      "backstory": "Carried the Oddhaven mail for thirty-one years. Still sorts the odd bundle.",
+      "householdId": "hh-hale",
+      "homeLocationId": "house-04",
+      "workplaceLocationId": "post-office",
+      "appearance": 7,
+      "knowledge": [
+        "walter-county-letters"
+      ],
+      "belief": "Arthur got more county mail this summer than in the last five years. I noticed. I did not ask.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1321,
+          "to": 421,
+          "activity": "sleep",
+          "locationId": "house-04"
+        },
+        {
+          "from": 421,
+          "to": 601,
+          "activity": "morning at home",
+          "locationId": "house-04"
+        },
+        {
+          "from": 601,
+          "to": 721,
+          "activity": "square walk",
+          "locationId": "town-square"
+        },
+        {
+          "from": 721,
+          "to": 781,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 781,
+          "to": 961,
+          "activity": "reading",
+          "locationId": "library"
+        },
+        {
+          "from": 961,
+          "to": 1081,
+          "activity": "errands",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1081,
+          "to": 1321,
+          "activity": "evening at home",
+          "locationId": "house-04"
+        }
+      ]
+    },
+    {
+      "id": "martin-hale",
+      "name": "Martin Hale",
+      "role": "Postal clerk",
+      "personality": "Anxious, eager to please, bad at secrets.",
+      "backstory": "Margaret's son. Sorts mail and worries about it.",
+      "householdId": "hh-hale",
+      "homeLocationId": "house-04",
+      "workplaceLocationId": "post-office",
+      "appearance": 0,
+      "knowledge": [
+        "undelivered-letter"
+      ],
+      "belief": "Mum is holding something back about Arthur's mail. She gets that look.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1370,
+          "to": 410,
+          "activity": "sleep",
+          "locationId": "house-04"
+        },
+        {
+          "from": 410,
+          "to": 500,
+          "activity": "morning at home",
+          "locationId": "house-04"
+        },
+        {
+          "from": 500,
+          "to": 740,
+          "activity": "morning shift",
+          "locationId": "post-office"
+        },
+        {
+          "from": 740,
+          "to": 800,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 800,
+          "to": 1040,
+          "activity": "afternoon shift",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1040,
+          "to": 1100,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1100,
+          "to": 1280,
+          "activity": "evening at home",
+          "locationId": "house-04"
+        },
+        {
+          "from": 1280,
+          "to": 1370,
+          "activity": "evening walk",
+          "locationId": "library"
+        }
+      ]
+    },
+    {
+      "id": "dana-whitlock",
+      "name": "Dana Whitlock",
+      "role": "Sheriff",
+      "personality": "Calm, methodical, slow to accuse, slower to forgive a lie.",
+      "backstory": "Came to Oddhaven eight years ago. Keeps the peace in a town that mostly keeps it itself.",
+      "householdId": "hh-whitlock",
+      "homeLocationId": "house-05",
+      "workplaceLocationId": "sheriff-office",
+      "appearance": 1,
+      "knowledge": [
+        "missing-person-report",
+        "bus-depot-ledger"
+      ],
+      "belief": "No one has filed a missing-person report. Until someone does, Arthur Bell is a man who left town.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1306,
+          "to": 376,
+          "activity": "sleep",
+          "locationId": "house-05"
+        },
+        {
+          "from": 376,
+          "to": 466,
+          "activity": "morning at home",
+          "locationId": "house-05"
+        },
+        {
+          "from": 466,
+          "to": 706,
+          "activity": "office morning",
+          "locationId": "sheriff-office"
+        },
+        {
+          "from": 706,
+          "to": 766,
+          "activity": "lunch",
+          "locationId": "house-05"
+        },
+        {
+          "from": 766,
+          "to": 886,
+          "activity": "square patrol",
+          "locationId": "town-square"
+        },
+        {
+          "from": 886,
+          "to": 1066,
+          "activity": "office afternoon",
+          "locationId": "sheriff-office"
+        },
+        {
+          "from": 1066,
+          "to": 1306,
+          "activity": "evening at home",
+          "locationId": "house-05"
+        }
+      ]
+    },
+    {
+      "id": "rosalind-pike",
+      "name": "Rosalind Pike",
+      "role": "Radio host",
+      "personality": "Chatty, theatrical, hungry for a story, kinder than she lets on.",
+      "backstory": "Widow of the lighthouse keeper. Turned the keeper's transmitter into 91.7 FM.",
+      "householdId": "hh-pike",
+      "homeLocationId": "house-06",
+      "workplaceLocationId": "radio-station",
+      "appearance": 2,
+      "knowledge": [
+        "rosalind-night-caller"
+      ],
+      "belief": "A caller told me about lights on the north trail Wednesday night. I read it as weather. I am not sure now.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 5,
+          "to": 605,
+          "activity": "sleep",
+          "locationId": "house-06"
+        },
+        {
+          "from": 605,
+          "to": 725,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 725,
+          "to": 785,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 785,
+          "to": 1025,
+          "activity": "station prep",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 1025,
+          "to": 5,
+          "activity": "late-night show",
+          "locationId": "radio-station"
+        }
+      ]
+    },
+    {
+      "id": "tom-ashby",
+      "name": "Tom Ashby",
+      "role": "Baker",
+      "personality": "Cheerful, up before everyone, gossip sponge.",
+      "backstory": "Third baker in the family line. The ovens have not gone cold since 1954.",
+      "householdId": "hh-ashby",
+      "homeLocationId": "house-07",
+      "workplaceLocationId": "bakery",
+      "appearance": 3,
+      "knowledge": [
+        "tom-last-loaf"
+      ],
+      "belief": "Arthur bought his usual loaf Tuesday and looked like he had not slept. I gave him an extra roll. He almost cried.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1224,
+          "to": 234,
+          "activity": "sleep",
+          "locationId": "house-07"
+        },
+        {
+          "from": 234,
+          "to": 684,
+          "activity": "baking",
+          "locationId": "bakery"
+        },
+        {
+          "from": 684,
+          "to": 744,
+          "activity": "late breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 744,
+          "to": 984,
+          "activity": "rest at home",
+          "locationId": "house-07"
+        },
+        {
+          "from": 984,
+          "to": 1104,
+          "activity": "town stroll",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1104,
+          "to": 1224,
+          "activity": "evening at home",
+          "locationId": "house-07"
+        }
+      ]
+    },
+    {
+      "id": "nell-ashby",
+      "name": "Nell Ashby",
+      "role": "Bakery counter",
+      "personality": "Practical, sharp-eyed, keeps the accounts and the peace.",
+      "backstory": "Runs the counter and the books. Married to Tom.",
+      "householdId": "hh-ashby",
+      "homeLocationId": "house-07",
+      "workplaceLocationId": "bakery",
+      "appearance": 4,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "The town decided Arthur left. The town is often wrong.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1190,
+          "to": 200,
+          "activity": "sleep",
+          "locationId": "house-07"
+        },
+        {
+          "from": 200,
+          "to": 650,
+          "activity": "baking",
+          "locationId": "bakery"
+        },
+        {
+          "from": 650,
+          "to": 710,
+          "activity": "late breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 710,
+          "to": 950,
+          "activity": "rest at home",
+          "locationId": "house-07"
+        },
+        {
+          "from": 950,
+          "to": 1070,
+          "activity": "town stroll",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1070,
+          "to": 1190,
+          "activity": "evening at home",
+          "locationId": "house-07"
+        }
+      ]
+    },
+    {
+      "id": "poppy-ashby",
+      "name": "Poppy Ashby",
+      "role": "Bakery apprentice",
+      "personality": "Dreamy, curious, collects small facts.",
+      "backstory": "Tom and Nell's daughter. Learning the ovens and the town's stories.",
+      "householdId": "hh-ashby",
+      "homeLocationId": "house-07",
+      "workplaceLocationId": "bakery",
+      "appearance": 5,
+      "knowledge": [
+        "tom-last-loaf"
+      ],
+      "belief": "Dad keeps saying Arthur looked frightened. Nobody listens to the baker.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1209,
+          "to": 219,
+          "activity": "sleep",
+          "locationId": "house-07"
+        },
+        {
+          "from": 219,
+          "to": 669,
+          "activity": "baking",
+          "locationId": "bakery"
+        },
+        {
+          "from": 669,
+          "to": 729,
+          "activity": "late breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 729,
+          "to": 969,
+          "activity": "rest at home",
+          "locationId": "house-07"
+        },
+        {
+          "from": 969,
+          "to": 1089,
+          "activity": "town stroll",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1089,
+          "to": 1209,
+          "activity": "evening at home",
+          "locationId": "house-07"
+        }
+      ]
+    },
+    {
+      "id": "ida-marsh",
+      "name": "Ida Marsh",
+      "role": "Clinic nurse",
+      "personality": "Steady, dry-humored, unbothered by blood or secrets.",
+      "backstory": "Oddhaven's nurse for twenty-two years. Has bandaged half the town.",
+      "householdId": "hh-marsh",
+      "homeLocationId": "lighthouse",
+      "workplaceLocationId": "clinic",
+      "appearance": 6,
+      "knowledge": [
+        "ida-bandaged-hand"
+      ],
+      "belief": "Arthur came in with a cut hand a week before he vanished. Said he would be up north soon and needed it to heal fast.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1325,
+          "to": 365,
+          "activity": "sleep",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 365,
+          "to": 455,
+          "activity": "morning at home",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 455,
+          "to": 695,
+          "activity": "morning shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 695,
+          "to": 755,
+          "activity": "lunch",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 755,
+          "to": 995,
+          "activity": "afternoon shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 995,
+          "to": 1055,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1055,
+          "to": 1235,
+          "activity": "evening at home",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 1235,
+          "to": 1325,
+          "activity": "evening walk",
+          "locationId": "lighthouse"
+        }
+      ]
+    },
+    {
+      "id": "gus-marsh",
+      "name": "Gus Marsh",
+      "role": "Lighthouse keeper",
+      "personality": "Taciturn, watchful, likes the night shift.",
+      "backstory": "Keeps the light and the radio mast. Sees more of the lake at night than anyone.",
+      "householdId": "hh-marsh",
+      "homeLocationId": "lighthouse",
+      "workplaceLocationId": "lighthouse",
+      "appearance": 7,
+      "knowledge": [
+        "gus-lighthouse-lights"
+      ],
+      "belief": "There was a light moving up the north trail Wednesday night. I thought it was Arthur's torch. I did not think it was the last time.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1254,
+          "to": 354,
+          "activity": "sleep",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 354,
+          "to": 474,
+          "activity": "morning at home",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 474,
+          "to": 954,
+          "activity": "keeping the light",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 954,
+          "to": 1014,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1014,
+          "to": 1254,
+          "activity": "evening at home",
+          "locationId": "lighthouse"
+        }
+      ]
+    },
+    {
+      "id": "colin-marsh",
+      "name": "Colin Marsh",
+      "role": "Clinic aide",
+      "personality": "Earnest, nervous, wants to be useful.",
+      "backstory": "Ida's son. Studies first aid and the radio manual.",
+      "householdId": "hh-marsh",
+      "homeLocationId": "lighthouse",
+      "workplaceLocationId": "clinic",
+      "appearance": 0,
+      "knowledge": [
+        "ida-bandaged-hand"
+      ],
+      "belief": "Mum said Arthur was distracted. She never says that about anyone.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1363,
+          "to": 403,
+          "activity": "sleep",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 403,
+          "to": 493,
+          "activity": "morning at home",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 493,
+          "to": 733,
+          "activity": "morning shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 733,
+          "to": 793,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 793,
+          "to": 1033,
+          "activity": "afternoon shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 1033,
+          "to": 1093,
+          "activity": "errands",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1093,
+          "to": 1273,
+          "activity": "evening at home",
+          "locationId": "lighthouse"
+        },
+        {
+          "from": 1273,
+          "to": 1363,
+          "activity": "evening walk",
+          "locationId": "pier"
+        }
+      ]
+    },
+    {
+      "id": "harold-quill",
+      "name": "Harold Quill",
+      "role": "Town clerk",
+      "personality": "Formal, exact, proud of the filing system.",
+      "backstory": "Files every town document. Can find a deed from 1891 in four minutes.",
+      "householdId": "hh-quill",
+      "homeLocationId": "house-09",
+      "workplaceLocationId": "town-hall",
+      "appearance": 1,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "The founding grant copies are in the town hall basement. Arthur asked to see them twice this summer. I said no the second time.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1329,
+          "to": 369,
+          "activity": "sleep",
+          "locationId": "house-09"
+        },
+        {
+          "from": 369,
+          "to": 459,
+          "activity": "morning at home",
+          "locationId": "house-09"
+        },
+        {
+          "from": 459,
+          "to": 699,
+          "activity": "morning shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 699,
+          "to": 759,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 759,
+          "to": 999,
+          "activity": "afternoon shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 999,
+          "to": 1059,
+          "activity": "errands",
+          "locationId": "house-09"
+        },
+        {
+          "from": 1059,
+          "to": 1239,
+          "activity": "evening at home",
+          "locationId": "house-09"
+        },
+        {
+          "from": 1239,
+          "to": 1329,
+          "activity": "evening walk",
+          "locationId": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "beatrice-quill",
+      "name": "Beatrice Quill",
+      "role": "Retired teacher",
+      "personality": "Kind, sharp, teaches even when she is not asked.",
+      "backstory": "Taught three generations of Oddhaven children. Married to Harold.",
+      "householdId": "hh-quill",
+      "homeLocationId": "house-09",
+      "workplaceLocationId": "library",
+      "appearance": 2,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "I taught Arthur Bell. He was not a man who left without saying goodbye.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1318,
+          "to": 418,
+          "activity": "sleep",
+          "locationId": "house-09"
+        },
+        {
+          "from": 418,
+          "to": 598,
+          "activity": "morning at home",
+          "locationId": "house-09"
+        },
+        {
+          "from": 598,
+          "to": 718,
+          "activity": "square walk",
+          "locationId": "town-square"
+        },
+        {
+          "from": 718,
+          "to": 778,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 778,
+          "to": 958,
+          "activity": "reading",
+          "locationId": "library"
+        },
+        {
+          "from": 958,
+          "to": 1078,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1078,
+          "to": 1318,
+          "activity": "evening at home",
+          "locationId": "house-09"
+        }
+      ]
+    },
+    {
+      "id": "judith-quill",
+      "name": "Judith Quill",
+      "role": "Town hall clerk",
+      "personality": "Efficient, discreet, keeps her own counsel.",
+      "backstory": "Harold's daughter. Handles permits and the minutes.",
+      "householdId": "hh-quill",
+      "homeLocationId": "house-09",
+      "workplaceLocationId": "town-hall",
+      "appearance": 3,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "Dad locked the basement after Arthur's last visit. He has never locked it before.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1367,
+          "to": 407,
+          "activity": "sleep",
+          "locationId": "house-09"
+        },
+        {
+          "from": 407,
+          "to": 497,
+          "activity": "morning at home",
+          "locationId": "house-09"
+        },
+        {
+          "from": 497,
+          "to": 737,
+          "activity": "morning shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 737,
+          "to": 797,
+          "activity": "lunch",
+          "locationId": "house-09"
+        },
+        {
+          "from": 797,
+          "to": 1037,
+          "activity": "afternoon shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 1037,
+          "to": 1097,
+          "activity": "errands",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1097,
+          "to": 1277,
+          "activity": "evening at home",
+          "locationId": "house-09"
+        },
+        {
+          "from": 1277,
+          "to": 1367,
+          "activity": "evening walk",
+          "locationId": "house-09"
+        }
+      ]
+    },
+    {
+      "id": "marcus-fenn",
+      "name": "Marcus Fenn",
+      "role": "Market owner",
+      "personality": "Jovial, calculating, remembers debts.",
+      "backstory": "Runs the market his father built. Knows what everyone eats and owes.",
+      "householdId": "hh-fenn",
+      "homeLocationId": "house-10",
+      "workplaceLocationId": "market",
+      "appearance": 4,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "Arthur owed me eleven dollars. A man who leaves town pays his tab first.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1333,
+          "to": 373,
+          "activity": "sleep",
+          "locationId": "house-10"
+        },
+        {
+          "from": 373,
+          "to": 463,
+          "activity": "morning at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 463,
+          "to": 703,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 703,
+          "to": 763,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 763,
+          "to": 1003,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1003,
+          "to": 1063,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1063,
+          "to": 1243,
+          "activity": "evening at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 1243,
+          "to": 1333,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "ada-fenn",
+      "name": "Ada Fenn",
+      "role": "Market clerk",
+      "personality": "Warm, tired, keeps the family honest.",
+      "backstory": "Marcus's wife. Runs the counter and the credit book.",
+      "householdId": "hh-fenn",
+      "homeLocationId": "house-10",
+      "workplaceLocationId": "market",
+      "appearance": 5,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "I do not believe Arthur left. But I do not say so to Marcus.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1352,
+          "to": 392,
+          "activity": "sleep",
+          "locationId": "house-10"
+        },
+        {
+          "from": 392,
+          "to": 482,
+          "activity": "morning at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 482,
+          "to": 722,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 722,
+          "to": 782,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 782,
+          "to": 1022,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1022,
+          "to": 1082,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1082,
+          "to": 1262,
+          "activity": "evening at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 1262,
+          "to": 1352,
+          "activity": "evening walk",
+          "locationId": "pier"
+        }
+      ]
+    },
+    {
+      "id": "silas-fenn",
+      "name": "Silas Fenn",
+      "role": "Market stocker",
+      "personality": "Restless, polite, wants out of town.",
+      "backstory": "Marcus and Ada's son. Counts the days until the bus takes him somewhere.",
+      "householdId": "hh-fenn",
+      "homeLocationId": "house-10",
+      "workplaceLocationId": "market",
+      "appearance": 6,
+      "knowledge": [
+        "undelivered-letter"
+      ],
+      "belief": "I saw the county letter in the mail sack. Arthur never came for it.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1371,
+          "to": 411,
+          "activity": "sleep",
+          "locationId": "house-10"
+        },
+        {
+          "from": 411,
+          "to": 501,
+          "activity": "morning at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 501,
+          "to": 741,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 741,
+          "to": 801,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 801,
+          "to": 1041,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1041,
+          "to": 1101,
+          "activity": "errands",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1101,
+          "to": 1281,
+          "activity": "evening at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 1281,
+          "to": 1371,
+          "activity": "evening walk",
+          "locationId": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "mabel-fenn",
+      "name": "Mabel Fenn",
+      "role": "Retired",
+      "personality": "Blunt, funny, remembers every funeral.",
+      "backstory": "Marcus's aunt. Widow. Walks the square twice a day.",
+      "householdId": "hh-fenn",
+      "homeLocationId": "house-10",
+      "workplaceLocationId": "town-square",
+      "appearance": 7,
+      "knowledge": [
+        "vera-mine-fear"
+      ],
+      "belief": "The mine took a man in 1957 and the town agreed not to talk about it. Here we are again.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1307,
+          "to": 407,
+          "activity": "sleep",
+          "locationId": "house-10"
+        },
+        {
+          "from": 407,
+          "to": 587,
+          "activity": "morning at home",
+          "locationId": "house-10"
+        },
+        {
+          "from": 587,
+          "to": 707,
+          "activity": "square walk",
+          "locationId": "town-square"
+        },
+        {
+          "from": 707,
+          "to": 767,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 767,
+          "to": 947,
+          "activity": "reading",
+          "locationId": "library"
+        },
+        {
+          "from": 947,
+          "to": 1067,
+          "activity": "errands",
+          "locationId": "house-10"
+        },
+        {
+          "from": 1067,
+          "to": 1307,
+          "activity": "evening at home",
+          "locationId": "house-10"
+        }
+      ]
+    },
+    {
+      "id": "vera-dross",
+      "name": "Vera Dross",
+      "role": "Cemetery caretaker",
+      "personality": "Solemn, dry, at peace with endings.",
+      "backstory": "Tends the cemetery. Buried most of the surnames on the hill.",
+      "householdId": "hh-dross",
+      "homeLocationId": "gatehouse",
+      "workplaceLocationId": "cemetery",
+      "appearance": 0,
+      "knowledge": [
+        "vera-mine-fear"
+      ],
+      "belief": "No one goes up the north shaft. The mountain keeps what it takes.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1266,
+          "to": 426,
+          "activity": "sleep",
+          "locationId": "gatehouse"
+        },
+        {
+          "from": 426,
+          "to": 966,
+          "activity": "tending the grounds",
+          "locationId": "cemetery"
+        },
+        {
+          "from": 966,
+          "to": 1026,
+          "activity": "tea",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1026,
+          "to": 1266,
+          "activity": "evening at home",
+          "locationId": "gatehouse"
+        }
+      ]
+    },
+    {
+      "id": "otto-dross",
+      "name": "Otto Dross",
+      "role": "Caretaker assistant",
+      "personality": "Quiet, strong, follows his mother's rules.",
+      "backstory": "Vera's son. Digs, mends fences, keeps the gate.",
+      "householdId": "hh-dross",
+      "homeLocationId": "gatehouse",
+      "workplaceLocationId": "cemetery",
+      "appearance": 1,
+      "knowledge": [
+        "vera-mine-fear"
+      ],
+      "belief": "Mum says the north trail is not ours to walk. I listen.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1285,
+          "to": 445,
+          "activity": "sleep",
+          "locationId": "gatehouse"
+        },
+        {
+          "from": 445,
+          "to": 985,
+          "activity": "tending the grounds",
+          "locationId": "cemetery"
+        },
+        {
+          "from": 985,
+          "to": 1045,
+          "activity": "tea",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1045,
+          "to": 1285,
+          "activity": "evening at home",
+          "locationId": "gatehouse"
+        }
+      ]
+    },
+    {
+      "id": "owen-tallow",
+      "name": "Owen Tallow",
+      "role": "Depot manager",
+      "personality": "Gruff, orderly, protective of the ledger.",
+      "backstory": "Dispatched every bus out of Oddhaven for twenty-six years.",
+      "householdId": "hh-tallow",
+      "homeLocationId": "house-12",
+      "workplaceLocationId": "depot",
+      "appearance": 2,
+      "knowledge": [
+        "bus-depot-ledger"
+      ],
+      "belief": "No ticket to Arthur Bell. Not Tuesday, not any day. I would remember.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1341,
+          "to": 381,
+          "activity": "sleep",
+          "locationId": "house-12"
+        },
+        {
+          "from": 381,
+          "to": 471,
+          "activity": "morning at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 471,
+          "to": 711,
+          "activity": "morning shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 711,
+          "to": 771,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 771,
+          "to": 1011,
+          "activity": "afternoon shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 1011,
+          "to": 1071,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1071,
+          "to": 1251,
+          "activity": "evening at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 1251,
+          "to": 1341,
+          "activity": "evening walk",
+          "locationId": "pier"
+        }
+      ]
+    },
+    {
+      "id": "ruth-tallow",
+      "name": "Ruth Tallow",
+      "role": "Clinic receptionist",
+      "personality": "Patient, observant, keeps the appointment book.",
+      "backstory": "Owen's wife. Knows who is sick before they do.",
+      "householdId": "hh-tallow",
+      "homeLocationId": "house-12",
+      "workplaceLocationId": "clinic",
+      "appearance": 3,
+      "knowledge": [
+        "ida-bandaged-hand"
+      ],
+      "belief": "Arthur missed his follow-up. He was not a man who missed appointments.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1360,
+          "to": 400,
+          "activity": "sleep",
+          "locationId": "house-12"
+        },
+        {
+          "from": 400,
+          "to": 490,
+          "activity": "morning at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 490,
+          "to": 730,
+          "activity": "morning shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 730,
+          "to": 790,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 790,
+          "to": 1030,
+          "activity": "afternoon shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 1030,
+          "to": 1090,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1090,
+          "to": 1270,
+          "activity": "evening at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 1270,
+          "to": 1360,
+          "activity": "evening walk",
+          "locationId": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "rory-tallow",
+      "name": "Rory Tallow",
+      "role": "Depot loader",
+      "personality": "Cheerful, strong, not paid enough.",
+      "backstory": "Owen and Ruth's son. Loads freight and dreams of the city.",
+      "householdId": "hh-tallow",
+      "homeLocationId": "house-12",
+      "workplaceLocationId": "depot",
+      "appearance": 4,
+      "knowledge": [
+        "bus-depot-ledger"
+      ],
+      "belief": "Dad checked the ledger twice when the sheriff asked. He never checks anything twice.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1326,
+          "to": 366,
+          "activity": "sleep",
+          "locationId": "house-12"
+        },
+        {
+          "from": 366,
+          "to": 456,
+          "activity": "morning at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 456,
+          "to": 696,
+          "activity": "morning shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 696,
+          "to": 756,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 756,
+          "to": 996,
+          "activity": "afternoon shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 996,
+          "to": 1056,
+          "activity": "errands",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1056,
+          "to": 1236,
+          "activity": "evening at home",
+          "locationId": "house-12"
+        },
+        {
+          "from": 1236,
+          "to": 1326,
+          "activity": "evening walk",
+          "locationId": "library"
+        }
+      ]
+    },
+    {
+      "id": "lyle-mercer",
+      "name": "Lyle Mercer",
+      "role": "Observatory caretaker",
+      "personality": "Patient, precise, more comfortable with stars than people.",
+      "backstory": "Keeps the observatory. Logs the sky every clear night.",
+      "householdId": "hh-mercer",
+      "homeLocationId": "observatory",
+      "workplaceLocationId": "observatory",
+      "appearance": 5,
+      "knowledge": [
+        "lyle-locked-desk"
+      ],
+      "belief": "Arthur's desk is locked and his notebook is inside. I have not touched it. It is not mine.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1435,
+          "to": 595,
+          "activity": "sleep",
+          "locationId": "observatory"
+        },
+        {
+          "from": 595,
+          "to": 715,
+          "activity": "morning at home",
+          "locationId": "observatory"
+        },
+        {
+          "from": 715,
+          "to": 775,
+          "activity": "lunch",
+          "locationId": "observatory"
+        },
+        {
+          "from": 775,
+          "to": 1435,
+          "activity": "watching the sky",
+          "locationId": "observatory"
+        }
+      ]
+    },
+    {
+      "id": "faye-mercer",
+      "name": "Faye Mercer",
+      "role": "Library assistant",
+      "personality": "Gentle, meticulous, notices what is missing.",
+      "backstory": "Lyle's wife. Repairs books and minds the archive.",
+      "householdId": "hh-mercer",
+      "homeLocationId": "observatory",
+      "workplaceLocationId": "library",
+      "appearance": 6,
+      "knowledge": [
+        "faye-empty-folder"
+      ],
+      "belief": "The founding grant folder is empty. It was not empty in June.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1364,
+          "to": 404,
+          "activity": "sleep",
+          "locationId": "observatory"
+        },
+        {
+          "from": 404,
+          "to": 494,
+          "activity": "morning at home",
+          "locationId": "observatory"
+        },
+        {
+          "from": 494,
+          "to": 734,
+          "activity": "morning shift",
+          "locationId": "library"
+        },
+        {
+          "from": 734,
+          "to": 794,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 794,
+          "to": 1034,
+          "activity": "afternoon shift",
+          "locationId": "library"
+        },
+        {
+          "from": 1034,
+          "to": 1094,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1094,
+          "to": 1274,
+          "activity": "evening at home",
+          "locationId": "observatory"
+        },
+        {
+          "from": 1274,
+          "to": 1364,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "wren-mercer",
+      "name": "Wren Mercer",
+      "role": "Student",
+      "personality": "Curious, watchful, draws everything.",
+      "backstory": "Lyle and Faye's daughter. Draws the town and the sky.",
+      "householdId": "hh-mercer",
+      "homeLocationId": "observatory",
+      "workplaceLocationId": "library",
+      "appearance": 7,
+      "knowledge": [
+        "gus-lighthouse-lights"
+      ],
+      "belief": "I drew a light on the north trail Wednesday night. Mum said it was a star.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1270,
+          "to": 430,
+          "activity": "sleep",
+          "locationId": "observatory"
+        },
+        {
+          "from": 430,
+          "to": 520,
+          "activity": "morning at home",
+          "locationId": "observatory"
+        },
+        {
+          "from": 520,
+          "to": 700,
+          "activity": "studying",
+          "locationId": "library"
+        },
+        {
+          "from": 700,
+          "to": 760,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 760,
+          "to": 880,
+          "activity": "studying",
+          "locationId": "library"
+        },
+        {
+          "from": 880,
+          "to": 1000,
+          "activity": "drawing",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1000,
+          "to": 1270,
+          "activity": "evening at home",
+          "locationId": "observatory"
+        }
+      ]
+    },
+    {
+      "id": "nadia-sable",
+      "name": "Nadia Sable",
+      "role": "Radio engineer",
+      "personality": "Technical, sardonic, allergic to sentiment.",
+      "backstory": "Boards at the boarding house and keeps the transmitter alive.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "radio-station",
+      "appearance": 0,
+      "knowledge": [
+        "rosalind-night-caller"
+      ],
+      "belief": "The caller was real. I took the call. Rosalind read it as weather.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1349,
+          "to": 389,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 389,
+          "to": 479,
+          "activity": "morning at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 479,
+          "to": 719,
+          "activity": "morning shift",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 719,
+          "to": 779,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 779,
+          "to": 1019,
+          "activity": "afternoon shift",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 1019,
+          "to": 1079,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1079,
+          "to": 1259,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 1259,
+          "to": 1349,
+          "activity": "evening walk",
+          "locationId": "cafe"
+        }
+      ]
+    },
+    {
+      "id": "jonah-pike",
+      "name": "Jonah Pike",
+      "role": "Radio engineer",
+      "personality": "Nervous, clever, hears things in static.",
+      "backstory": "Rosalind's nephew. Boards at the boarding house.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "radio-station",
+      "appearance": 1,
+      "knowledge": [
+        "rosalind-night-caller"
+      ],
+      "belief": "There was a second voice under the caller. I have the tape.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1368,
+          "to": 408,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 408,
+          "to": 498,
+          "activity": "morning at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 498,
+          "to": 738,
+          "activity": "morning shift",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 738,
+          "to": 798,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 798,
+          "to": 1038,
+          "activity": "afternoon shift",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 1038,
+          "to": 1098,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1098,
+          "to": 1278,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 1278,
+          "to": 1368,
+          "activity": "evening walk",
+          "locationId": "library"
+        }
+      ]
+    },
+    {
+      "id": "bram-kettle",
+      "name": "Bram Kettle",
+      "role": "Fisherman",
+      "personality": "Loud, generous, superstitious.",
+      "backstory": "Boards at the boarding house. Fishes the lake and fears the mine.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "pier",
+      "appearance": 2,
+      "knowledge": [
+        "james-wednesday-sighting"
+      ],
+      "belief": "James saw him Wednesday. James does not make things up.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1214,
+          "to": 284,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 284,
+          "to": 644,
+          "activity": "morning catch",
+          "locationId": "pier"
+        },
+        {
+          "from": 644,
+          "to": 704,
+          "activity": "breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 704,
+          "to": 1004,
+          "activity": "afternoon nets",
+          "locationId": "pier"
+        },
+        {
+          "from": 1004,
+          "to": 1064,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 1064,
+          "to": 1214,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        }
+      ]
+    },
+    {
+      "id": "elise-marrow",
+      "name": "Elise Marrow",
+      "role": "Nurse aide",
+      "personality": "Bubbly, kind, terrible at keeping a secret.",
+      "backstory": "Boards at the boarding house. Helps Ida at the clinic.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "clinic",
+      "appearance": 3,
+      "knowledge": [
+        "ida-bandaged-hand"
+      ],
+      "belief": "Ida said Arthur's hand was shaking when she bandaged it. She never says things like that.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1353,
+          "to": 393,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 393,
+          "to": 483,
+          "activity": "morning at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 483,
+          "to": 723,
+          "activity": "morning shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 723,
+          "to": 783,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 783,
+          "to": 1023,
+          "activity": "afternoon shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 1023,
+          "to": 1083,
+          "activity": "errands",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 1083,
+          "to": 1263,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 1263,
+          "to": 1353,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "tobias-renn",
+      "name": "Tobias Renn",
+      "role": "Handyman",
+      "personality": "Practical, unsentimental, knows every building's faults.",
+      "backstory": "Boards at the boarding house. Fixes what the town lets rot.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "depot",
+      "appearance": 4,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "The town hall basement lock is new. Harold had it changed the week Arthur vanished.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1342,
+          "to": 442,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 442,
+          "to": 562,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 562,
+          "to": 742,
+          "activity": "odd jobs",
+          "locationId": "town-square"
+        },
+        {
+          "from": 742,
+          "to": 802,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 802,
+          "to": 1042,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 1042,
+          "to": 1102,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1102,
+          "to": 1342,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        }
+      ]
+    },
+    {
+      "id": "mona-quist",
+      "name": "Mona Quist",
+      "role": "Retired seamstress",
+      "personality": "Wry, observant, remembers every hem she ever sewed.",
+      "backstory": "Boards at the boarding house. Sewed half the town's clothes.",
+      "householdId": "hh-sable",
+      "homeLocationId": "boarding-house",
+      "workplaceLocationId": "town-square",
+      "appearance": 5,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "Arthur's coat is still at the observatory. A man who leaves town takes his coat.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1308,
+          "to": 408,
+          "activity": "sleep",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 408,
+          "to": 588,
+          "activity": "morning at home",
+          "locationId": "boarding-house"
+        },
+        {
+          "from": 588,
+          "to": 708,
+          "activity": "square walk",
+          "locationId": "town-square"
+        },
+        {
+          "from": 708,
+          "to": 768,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 768,
+          "to": 948,
+          "activity": "reading",
+          "locationId": "library"
+        },
+        {
+          "from": 948,
+          "to": 1068,
+          "activity": "errands",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1068,
+          "to": 1308,
+          "activity": "evening at home",
+          "locationId": "boarding-house"
+        }
+      ]
+    },
+    {
+      "id": "helen-ostrander",
+      "name": "Helen Ostrander",
+      "role": "Town hall secretary",
+      "personality": "Discreet, efficient, knows where the bodies are filed.",
+      "backstory": "Eighteen years at the town hall. Keeps the minutes and the secrets.",
+      "householdId": "hh-ostrander",
+      "homeLocationId": "house-13",
+      "workplaceLocationId": "town-hall",
+      "appearance": 6,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "Arthur requested the founding grant file in June and again in August. Harold refused him the second time.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1357,
+          "to": 397,
+          "activity": "sleep",
+          "locationId": "house-13"
+        },
+        {
+          "from": 397,
+          "to": 487,
+          "activity": "morning at home",
+          "locationId": "house-13"
+        },
+        {
+          "from": 487,
+          "to": 727,
+          "activity": "morning shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 727,
+          "to": 787,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 787,
+          "to": 1027,
+          "activity": "afternoon shift",
+          "locationId": "town-hall"
+        },
+        {
+          "from": 1027,
+          "to": 1087,
+          "activity": "errands",
+          "locationId": "bakery"
+        },
+        {
+          "from": 1087,
+          "to": 1267,
+          "activity": "evening at home",
+          "locationId": "house-13"
+        },
+        {
+          "from": 1267,
+          "to": 1357,
+          "activity": "evening walk",
+          "locationId": "library"
+        }
+      ]
+    },
+    {
+      "id": "curtis-vane",
+      "name": "Curtis Vane",
+      "role": "Bus driver",
+      "personality": "Easygoing, punctual, likes a captive audience.",
+      "backstory": "Drives the county bus. Knows who leaves and who comes back.",
+      "householdId": "hh-vane",
+      "homeLocationId": "house-14",
+      "workplaceLocationId": "depot",
+      "appearance": 7,
+      "knowledge": [
+        "bus-depot-ledger"
+      ],
+      "belief": "I would have driven Arthur if he had asked. He did not ask.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1376,
+          "to": 416,
+          "activity": "sleep",
+          "locationId": "house-14"
+        },
+        {
+          "from": 416,
+          "to": 506,
+          "activity": "morning at home",
+          "locationId": "house-14"
+        },
+        {
+          "from": 506,
+          "to": 746,
+          "activity": "morning shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 746,
+          "to": 806,
+          "activity": "lunch",
+          "locationId": "house-14"
+        },
+        {
+          "from": 806,
+          "to": 1046,
+          "activity": "afternoon shift",
+          "locationId": "depot"
+        },
+        {
+          "from": 1046,
+          "to": 1106,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1106,
+          "to": 1286,
+          "activity": "evening at home",
+          "locationId": "house-14"
+        },
+        {
+          "from": 1286,
+          "to": 1376,
+          "activity": "evening walk",
+          "locationId": "house-14"
+        }
+      ]
+    },
+    {
+      "id": "dorothy-vane",
+      "name": "Dorothy Vane",
+      "role": "Homemaker",
+      "personality": "Chatty, warm, runs the church raffle and the rumor mill.",
+      "backstory": "Curtis's wife. Keeps the house and the town's social calendar.",
+      "householdId": "hh-vane",
+      "homeLocationId": "house-14",
+      "workplaceLocationId": "house-14",
+      "appearance": 0,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "Eleanor told me Arthur left. Eleanor does not lie. Usually.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1312,
+          "to": 412,
+          "activity": "sleep",
+          "locationId": "house-14"
+        },
+        {
+          "from": 412,
+          "to": 532,
+          "activity": "morning at home",
+          "locationId": "house-14"
+        },
+        {
+          "from": 532,
+          "to": 652,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 652,
+          "to": 712,
+          "activity": "home",
+          "locationId": "house-14"
+        },
+        {
+          "from": 712,
+          "to": 772,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 772,
+          "to": 952,
+          "activity": "afternoon at home",
+          "locationId": "house-14"
+        },
+        {
+          "from": 952,
+          "to": 1012,
+          "activity": "errands",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1012,
+          "to": 1312,
+          "activity": "evening at home",
+          "locationId": "house-14"
+        }
+      ]
+    },
+    {
+      "id": "lucy-vane",
+      "name": "Lucy Vane",
+      "role": "Cafe waitress",
+      "personality": "Bright, tired, hears everything at the counter.",
+      "backstory": "Curtis and Dorothy's daughter. Works June's counter.",
+      "householdId": "hh-vane",
+      "homeLocationId": "house-14",
+      "workplaceLocationId": "cafe",
+      "appearance": 1,
+      "knowledge": [
+        "cafe-tuesday-folder"
+      ],
+      "belief": "Arthur left Tuesday without finishing his coffee. He always finished his coffee.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1301,
+          "to": 311,
+          "activity": "sleep",
+          "locationId": "house-14"
+        },
+        {
+          "from": 311,
+          "to": 851,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 851,
+          "to": 911,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 911,
+          "to": 1151,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1151,
+          "to": 1301,
+          "activity": "evening at home",
+          "locationId": "house-14"
+        }
+      ]
+    },
+    {
+      "id": "alma-rusk",
+      "name": "Alma Rusk",
+      "role": "Retired librarian",
+      "personality": "Sharp, exacting, remembers the old catalog by heart.",
+      "backstory": "Oddhaven's librarian before Eleanor. Never quite left the building.",
+      "householdId": "hh-rusk",
+      "homeLocationId": "house-15",
+      "workplaceLocationId": "library",
+      "appearance": 2,
+      "knowledge": [
+        "alma-old-grant"
+      ],
+      "belief": "The 1891 grant was copied twice in my time. The second copy was not for the public shelf.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1297,
+          "to": 397,
+          "activity": "sleep",
+          "locationId": "house-15"
+        },
+        {
+          "from": 397,
+          "to": 577,
+          "activity": "morning at home",
+          "locationId": "house-15"
+        },
+        {
+          "from": 577,
+          "to": 697,
+          "activity": "square walk",
+          "locationId": "town-square"
+        },
+        {
+          "from": 697,
+          "to": 757,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 757,
+          "to": 937,
+          "activity": "reading",
+          "locationId": "library"
+        },
+        {
+          "from": 937,
+          "to": 1057,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1057,
+          "to": 1297,
+          "activity": "evening at home",
+          "locationId": "house-15"
+        }
+      ]
+    },
+    {
+      "id": "ned-hollis",
+      "name": "Ned Hollis",
+      "role": "Fisherman",
+      "personality": "Laconic, solitary, talks to the lake.",
+      "backstory": "Fishes alone. Has never once been seen at the cafe.",
+      "householdId": "hh-hollis",
+      "homeLocationId": "house-16",
+      "workplaceLocationId": "pier",
+      "appearance": 3,
+      "knowledge": [
+        "ned-pier-story"
+      ],
+      "belief": "Saw a man walking north Wednesday with a satchel. Did not see his face. Did not need to.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1226,
+          "to": 296,
+          "activity": "sleep",
+          "locationId": "house-16"
+        },
+        {
+          "from": 296,
+          "to": 656,
+          "activity": "morning catch",
+          "locationId": "pier"
+        },
+        {
+          "from": 656,
+          "to": 716,
+          "activity": "breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 716,
+          "to": 1016,
+          "activity": "afternoon nets",
+          "locationId": "pier"
+        },
+        {
+          "from": 1016,
+          "to": 1076,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 1076,
+          "to": 1226,
+          "activity": "evening at home",
+          "locationId": "house-16"
+        }
+      ]
+    },
+    {
+      "id": "sarah-tern",
+      "name": "Sarah Tern",
+      "role": "Cafe cook",
+      "personality": "No-nonsense, generous, hates waste.",
+      "backstory": "Cooks at the cafe and sews for half the town.",
+      "householdId": "hh-tern",
+      "homeLocationId": "house-08",
+      "workplaceLocationId": "cafe",
+      "appearance": 4,
+      "knowledge": [
+        "cafe-tuesday-folder"
+      ],
+      "belief": "Arthur asked me for a paper bag Tuesday. For a folder. Who does that?",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1305,
+          "to": 315,
+          "activity": "sleep",
+          "locationId": "house-08"
+        },
+        {
+          "from": 315,
+          "to": 855,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 855,
+          "to": 915,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 915,
+          "to": 1155,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1155,
+          "to": 1305,
+          "activity": "evening at home",
+          "locationId": "house-08"
+        }
+      ]
+    },
+    {
+      "id": "fern-dunne",
+      "name": "Fern Dunne",
+      "role": "Florist",
+      "personality": "Soft-spoken, romantic, notices who buys flowers.",
+      "backstory": "Sarah's sister. Sells flowers from a cart by the market.",
+      "householdId": "hh-tern",
+      "homeLocationId": "house-08",
+      "workplaceLocationId": "market",
+      "appearance": 5,
+      "knowledge": [
+        "tom-last-loaf"
+      ],
+      "belief": "Arthur bought a single white rose Tuesday. He said it was for someone who would not take it.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1331,
+          "to": 371,
+          "activity": "sleep",
+          "locationId": "house-08"
+        },
+        {
+          "from": 371,
+          "to": 461,
+          "activity": "morning at home",
+          "locationId": "house-08"
+        },
+        {
+          "from": 461,
+          "to": 701,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 701,
+          "to": 761,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 761,
+          "to": 1001,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1001,
+          "to": 1061,
+          "activity": "errands",
+          "locationId": "library"
+        },
+        {
+          "from": 1061,
+          "to": 1241,
+          "activity": "evening at home",
+          "locationId": "house-08"
+        },
+        {
+          "from": 1241,
+          "to": 1331,
+          "activity": "evening walk",
+          "locationId": "town-square"
+        }
+      ]
+    },
+    {
+      "id": "ivy-dunne",
+      "name": "Ivy Dunne",
+      "role": "Florist",
+      "personality": "Practical, sharp, keeps the cart's books.",
+      "backstory": "Fern's daughter. Runs the cart when Fern is at the market.",
+      "householdId": "hh-tern",
+      "homeLocationId": "house-08",
+      "workplaceLocationId": "market",
+      "appearance": 6,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "The town says he left. The town also said the mine was safe.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1350,
+          "to": 390,
+          "activity": "sleep",
+          "locationId": "house-08"
+        },
+        {
+          "from": 390,
+          "to": 480,
+          "activity": "morning at home",
+          "locationId": "house-08"
+        },
+        {
+          "from": 480,
+          "to": 720,
+          "activity": "morning shift",
+          "locationId": "market"
+        },
+        {
+          "from": 720,
+          "to": 780,
+          "activity": "lunch",
+          "locationId": "bakery"
+        },
+        {
+          "from": 780,
+          "to": 1020,
+          "activity": "afternoon shift",
+          "locationId": "market"
+        },
+        {
+          "from": 1020,
+          "to": 1080,
+          "activity": "errands",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1080,
+          "to": 1260,
+          "activity": "evening at home",
+          "locationId": "house-08"
+        },
+        {
+          "from": 1260,
+          "to": 1350,
+          "activity": "evening walk",
+          "locationId": "pier"
+        }
+      ]
+    },
+    {
+      "id": "milo-wex",
+      "name": "Milo Wex",
+      "role": "Locksmith",
+      "personality": "Careful, private, never asks what a key is for.",
+      "backstory": "Cuts keys and opens locks. Knows every lock in town.",
+      "householdId": "hh-wex",
+      "homeLocationId": "house-11",
+      "workplaceLocationId": "town-square",
+      "appearance": 7,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "Harold had the town hall basement rekeyed. He paid cash and asked me not to write it down.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1339,
+          "to": 439,
+          "activity": "sleep",
+          "locationId": "house-11"
+        },
+        {
+          "from": 439,
+          "to": 559,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 559,
+          "to": 739,
+          "activity": "odd jobs",
+          "locationId": "town-square"
+        },
+        {
+          "from": 739,
+          "to": 799,
+          "activity": "lunch",
+          "locationId": "town-square"
+        },
+        {
+          "from": 799,
+          "to": 1039,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 1039,
+          "to": 1099,
+          "activity": "errands",
+          "locationId": "house-11"
+        },
+        {
+          "from": 1099,
+          "to": 1339,
+          "activity": "evening at home",
+          "locationId": "house-11"
+        }
+      ]
+    },
+    {
+      "id": "greta-wex",
+      "name": "Greta Wex",
+      "role": "Seamstress",
+      "personality": "Precise, warm, keeps other people's secrets in her stitch box.",
+      "backstory": "Milo's wife. Sews for the town and hears the fittings' gossip.",
+      "householdId": "hh-wex",
+      "homeLocationId": "house-11",
+      "workplaceLocationId": "house-11",
+      "appearance": 0,
+      "knowledge": [
+        "cora-rumor"
+      ],
+      "belief": "Eleanor has not had a fitting since Arthur vanished. She used to come every month.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1305,
+          "to": 405,
+          "activity": "sleep",
+          "locationId": "house-11"
+        },
+        {
+          "from": 405,
+          "to": 525,
+          "activity": "morning at home",
+          "locationId": "house-11"
+        },
+        {
+          "from": 525,
+          "to": 645,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 645,
+          "to": 705,
+          "activity": "home",
+          "locationId": "house-11"
+        },
+        {
+          "from": 705,
+          "to": 765,
+          "activity": "lunch",
+          "locationId": "pier"
+        },
+        {
+          "from": 765,
+          "to": 945,
+          "activity": "afternoon at home",
+          "locationId": "house-11"
+        },
+        {
+          "from": 945,
+          "to": 1005,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1005,
+          "to": 1305,
+          "activity": "evening at home",
+          "locationId": "house-11"
+        }
+      ]
+    },
+    {
+      "id": "tad-wex",
+      "name": "Tad Wex",
+      "role": "Handyman",
+      "personality": "Eager, clumsy, wants to be trusted.",
+      "backstory": "Milo and Greta's nephew. Works odd jobs around town.",
+      "householdId": "hh-wex",
+      "homeLocationId": "house-11",
+      "workplaceLocationId": "depot",
+      "appearance": 1,
+      "knowledge": [
+        "harold-record-copies"
+      ],
+      "belief": "I carried the new lock to the town hall. Harold would not say what it was for.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1324,
+          "to": 424,
+          "activity": "sleep",
+          "locationId": "house-11"
+        },
+        {
+          "from": 424,
+          "to": 544,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 544,
+          "to": 724,
+          "activity": "odd jobs",
+          "locationId": "town-square"
+        },
+        {
+          "from": 724,
+          "to": 784,
+          "activity": "lunch",
+          "locationId": "house-11"
+        },
+        {
+          "from": 784,
+          "to": 1024,
+          "activity": "odd jobs",
+          "locationId": "depot"
+        },
+        {
+          "from": 1024,
+          "to": 1084,
+          "activity": "errands",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1084,
+          "to": 1324,
+          "activity": "evening at home",
+          "locationId": "house-11"
+        }
+      ]
+    }
+  ]
+}

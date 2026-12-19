@@ -1,0 +1,441 @@
+{
+  "note": "Placeholder cast of 8 residents standing in for the authored 50-resident roster. The roster file that replaces this uses the identical shape. Routines are minute-of-day slots; a 'to' earlier than 'from' wraps past midnight.",
+  "households": [
+    {
+      "id": "hh-voss",
+      "members": [
+        "eleanor-voss"
+      ],
+      "homeLocationId": "eleanor-home",
+      "sharedHistory": "The Voss family has kept the library for three generations. Eleanor's grandmother indexed the county record copies that shelf by the window."
+    },
+    {
+      "id": "hh-reed",
+      "members": [
+        "james-reed"
+      ],
+      "homeLocationId": "james-home",
+      "sharedHistory": "The Reeds have fished Mirror Lake for two generations. James's father never went near the north shore after 1962 and never said why."
+    },
+    {
+      "id": "hh-okafor",
+      "members": [
+        "june-okafor"
+      ],
+      "homeLocationId": "june-home",
+      "sharedHistory": "June bought the cafe with city savings eleven years ago. The whole town has an opinion about that."
+    },
+    {
+      "id": "hh-hale",
+      "members": [
+        "margaret-hale"
+      ],
+      "homeLocationId": "margaret-home",
+      "sharedHistory": "The Hales have run the post office since it was a counter in the general store. Mail secrets are family currency."
+    },
+    {
+      "id": "hh-whitlock",
+      "members": [
+        "dana-whitlock"
+      ],
+      "homeLocationId": "dana-home",
+      "sharedHistory": "Dana took the sheriff job eight years ago after the previous sheriff retired very suddenly."
+    },
+    {
+      "id": "hh-pike",
+      "members": [
+        "rosalind-pike"
+      ],
+      "homeLocationId": "rosalind-home",
+      "sharedHistory": "Rosalind rebuilt the lighthouse transmitter into a town station. Her late-night show has a dedicated if nervous following."
+    },
+    {
+      "id": "hh-ashby",
+      "members": [
+        "tom-ashby"
+      ],
+      "homeLocationId": "tom-home",
+      "sharedHistory": "The Ashby bakery ovens have not gone cold since 1954. Tom knows everyone's breakfast order and most of their moods."
+    },
+    {
+      "id": "hh-marsh",
+      "members": [
+        "ida-marsh"
+      ],
+      "homeLocationId": "ida-home",
+      "sharedHistory": "Ida has been the clinic nurse long enough to have bandaged half the town and to remember every scar's story."
+    }
+  ],
+  "residents": [
+    {
+      "id": "eleanor-voss",
+      "name": "Eleanor Voss",
+      "role": "Head librarian",
+      "householdId": "hh-voss",
+      "homeLocationId": "eleanor-home",
+      "personality": "Precise, guarded, protective of the library and of old decencies. Warms slowly.",
+      "backstory": "Born in Oddhaven. Left for university, came back when her mother's hands failed. Has run the library for nineteen years.",
+      "secrets": [
+        "Countersigned Arthur Bell's late-night archive key on his last Tuesday, and has told no one."
+      ],
+      "routine": [
+        {
+          "from": 1380,
+          "to": 420,
+          "activity": "sleep",
+          "locationId": "eleanor-home"
+        },
+        {
+          "from": 420,
+          "to": 540,
+          "activity": "quiet morning at home",
+          "locationId": "eleanor-home"
+        },
+        {
+          "from": 540,
+          "to": 780,
+          "activity": "morning shift",
+          "locationId": "library"
+        },
+        {
+          "from": 780,
+          "to": 840,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 840,
+          "to": 1140,
+          "activity": "afternoon shift",
+          "locationId": "library"
+        },
+        {
+          "from": 1140,
+          "to": 1380,
+          "activity": "evening at home",
+          "locationId": "eleanor-home"
+        }
+      ]
+    },
+    {
+      "id": "james-reed",
+      "name": "James Reed",
+      "role": "Fisherman",
+      "householdId": "hh-reed",
+      "homeLocationId": "james-home",
+      "personality": "Plainspoken, patient, watches the water more than the people.",
+      "backstory": "Third-generation fisherman on Mirror Lake. Goes out before dawn most days, weather permitting.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1260,
+          "to": 360,
+          "activity": "sleep",
+          "locationId": "james-home"
+        },
+        {
+          "from": 360,
+          "to": 660,
+          "activity": "morning catch",
+          "locationId": "pier"
+        },
+        {
+          "from": 660,
+          "to": 780,
+          "activity": "late breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 780,
+          "to": 1080,
+          "activity": "afternoon nets",
+          "locationId": "pier"
+        },
+        {
+          "from": 1080,
+          "to": 1260,
+          "activity": "evening at home",
+          "locationId": "james-home"
+        }
+      ]
+    },
+    {
+      "id": "june-okafor",
+      "name": "June Okafor",
+      "role": "Cafe owner",
+      "householdId": "hh-okafor",
+      "homeLocationId": "june-home",
+      "personality": "Warm, quick, remembers everyone's order and half their business.",
+      "backstory": "Moved from the city eleven years ago, bought the cafe on the square, never regretted a Tuesday.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1320,
+          "to": 390,
+          "activity": "sleep",
+          "locationId": "june-home"
+        },
+        {
+          "from": 390,
+          "to": 750,
+          "activity": "open the cafe",
+          "locationId": "cafe"
+        },
+        {
+          "from": 750,
+          "to": 810,
+          "activity": "market run",
+          "locationId": "market"
+        },
+        {
+          "from": 810,
+          "to": 1200,
+          "activity": "cafe shift",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1200,
+          "to": 1320,
+          "activity": "evening at home",
+          "locationId": "june-home"
+        }
+      ]
+    },
+    {
+      "id": "margaret-hale",
+      "name": "Margaret Hale",
+      "role": "Postmistress",
+      "householdId": "hh-hale",
+      "homeLocationId": "margaret-home",
+      "personality": "Fussy, proper, treats the mail sack like a confessional.",
+      "backstory": "Born above the old post counter. Knows which envelopes in town matter and to whom.",
+      "secrets": [
+        "There is uncollected mail in the drawer that she has opinions about."
+      ],
+      "routine": [
+        {
+          "from": 1380,
+          "to": 420,
+          "activity": "sleep",
+          "locationId": "margaret-home"
+        },
+        {
+          "from": 420,
+          "to": 540,
+          "activity": "morning at home",
+          "locationId": "margaret-home"
+        },
+        {
+          "from": 540,
+          "to": 720,
+          "activity": "morning counter",
+          "locationId": "post-office"
+        },
+        {
+          "from": 720,
+          "to": 780,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 780,
+          "to": 1020,
+          "activity": "afternoon counter",
+          "locationId": "post-office"
+        },
+        {
+          "from": 1020,
+          "to": 1380,
+          "activity": "evening at home",
+          "locationId": "margaret-home"
+        }
+      ]
+    },
+    {
+      "id": "dana-whitlock",
+      "name": "Dana Whitlock",
+      "role": "Sheriff",
+      "householdId": "hh-whitlock",
+      "homeLocationId": "dana-home",
+      "personality": "Calm, methodical, slow to accuse, slower to forgive a lie.",
+      "backstory": "Came to Oddhaven eight years ago. Keeps the peace in a town that mostly keeps it itself.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1320,
+          "to": 420,
+          "activity": "sleep",
+          "locationId": "dana-home"
+        },
+        {
+          "from": 420,
+          "to": 480,
+          "activity": "morning at home",
+          "locationId": "dana-home"
+        },
+        {
+          "from": 480,
+          "to": 720,
+          "activity": "office morning",
+          "locationId": "sheriff-office"
+        },
+        {
+          "from": 720,
+          "to": 780,
+          "activity": "lunch",
+          "locationId": "cafe"
+        },
+        {
+          "from": 780,
+          "to": 900,
+          "activity": "square patrol",
+          "locationId": "town-square"
+        },
+        {
+          "from": 900,
+          "to": 1140,
+          "activity": "office afternoon",
+          "locationId": "sheriff-office"
+        },
+        {
+          "from": 1140,
+          "to": 1200,
+          "activity": "dinner",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1200,
+          "to": 1320,
+          "activity": "evening at home",
+          "locationId": "dana-home"
+        }
+      ]
+    },
+    {
+      "id": "rosalind-pike",
+      "name": "Rosalind Pike",
+      "role": "Radio host",
+      "householdId": "hh-pike",
+      "homeLocationId": "rosalind-home",
+      "personality": "Chatty, theatrical, hungry for a story, kinder than she lets on.",
+      "backstory": "Widow of the lighthouse keeper. Turned the keeper's transmitter into 91.7 FM, Radio Oddhaven.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 300,
+          "to": 780,
+          "activity": "sleep",
+          "locationId": "rosalind-home"
+        },
+        {
+          "from": 780,
+          "to": 840,
+          "activity": "late breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 840,
+          "to": 1020,
+          "activity": "errands",
+          "locationId": "market"
+        },
+        {
+          "from": 1020,
+          "to": 1380,
+          "activity": "station prep",
+          "locationId": "radio-station"
+        },
+        {
+          "from": 1380,
+          "to": 300,
+          "activity": "late-night show",
+          "locationId": "radio-station"
+        }
+      ]
+    },
+    {
+      "id": "tom-ashby",
+      "name": "Tom Ashby",
+      "role": "Baker",
+      "householdId": "hh-ashby",
+      "homeLocationId": "tom-home",
+      "personality": "Cheerful, up before everyone, gossip sponge.",
+      "backstory": "Third baker in the family line. The ovens have not gone cold since 1954.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1260,
+          "to": 240,
+          "activity": "sleep",
+          "locationId": "tom-home"
+        },
+        {
+          "from": 240,
+          "to": 600,
+          "activity": "baking",
+          "locationId": "bakery"
+        },
+        {
+          "from": 600,
+          "to": 660,
+          "activity": "breakfast",
+          "locationId": "cafe"
+        },
+        {
+          "from": 660,
+          "to": 780,
+          "activity": "bakery counter",
+          "locationId": "bakery"
+        },
+        {
+          "from": 780,
+          "to": 1020,
+          "activity": "town stroll",
+          "locationId": "town-square"
+        },
+        {
+          "from": 1020,
+          "to": 1260,
+          "activity": "evening at home",
+          "locationId": "tom-home"
+        }
+      ]
+    },
+    {
+      "id": "ida-marsh",
+      "name": "Ida Marsh",
+      "role": "Clinic nurse",
+      "householdId": "hh-marsh",
+      "homeLocationId": "ida-home",
+      "personality": "Steady, dry-humored, unbothered by blood or secrets.",
+      "backstory": "Oddhaven's nurse for twenty-two years. Has bandaged half the town and remembers every scar's story.",
+      "secrets": [],
+      "routine": [
+        {
+          "from": 1350,
+          "to": 450,
+          "activity": "sleep",
+          "locationId": "ida-home"
+        },
+        {
+          "from": 450,
+          "to": 1020,
+          "activity": "clinic shift",
+          "locationId": "clinic"
+        },
+        {
+          "from": 1020,
+          "to": 1080,
+          "activity": "dinner",
+          "locationId": "cafe"
+        },
+        {
+          "from": 1080,
+          "to": 1350,
+          "activity": "evening at home",
+          "locationId": "ida-home"
+        }
+      ]
+    }
+  ]
+}

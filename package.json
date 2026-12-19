@@ -1,0 +1,19 @@
+{
+  "name": "oddhaven",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p packages/engine --noEmit && tsc -p packages/server --noEmit && tsc -p packages/client --noEmit",
+    "smoke": "bun run packages/server/src/smoke.ts",
+    "test": "bun test",
+    "headless": "bun run packages/engine/src/headless.ts",
+    "headless:day": "bun run packages/engine/src/headless.ts --minutes 1440 --speed 120"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/bun": "^1.1.40"
+  }
+}
