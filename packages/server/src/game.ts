@@ -784,6 +784,28 @@ export class Game {
           await this.handleTalk(ws, data.to, data.text);
           return;
         }
+        case "present-evidence": {
+          const data = clientMessageSchema.parse(parsed);
+          if (data.kind !== "present-evidence") return;
+          const entry = this.journal.find(item => item.id === data.entryId && item.kind !== "note");
+          const resident = this.world.residents.get(data.to);
+          if (!entry) return this.sendError(ws, "That entry is not in your journal.");
+          if (!resident || chebyshev(this.player.tile, resident.tile) > 9) {
+            return this.sendError(ws, "Get closer before showing them the evidence.");
+          }
+          if (this.busy.has(data.to)) return this.sendError(ws, "Wait for them to finish speaking.");
+          const clueId = entry.clueId && this.discovered.has(entry.clueId) ? entry.clueId : undefined;
+          const author = entry.speakerId ? this.roster.get(entry.speakerId)?.name : undefined;
+          const evidence = author ? `${author} said: ${entry.text}` : entry.text;
+          if (!this.life.accounts.some(account => account.source === "player" && account.listener === data.to &&
+              account.text === evidence && account.private === data.private)) {
+            this.hear("player", data.to, evidence, data.private, undefined, clueId);
+            this.save();
+          }
+          const intro = data.private ? "Between us, " : "Here is what I have. ";
+          await this.handleTalk(ws, data.to, intro + evidence, true);
+          return;
+        }
         case "confront": {
           const data = z.object({ kind: z.literal("confront"), to: z.string(), claim: z.string() }).parse(parsed);
           await this.handleTalk(ws, data.to, `You put it to them directly: ${data.claim}`);
@@ -903,7 +925,7 @@ export class Game {
     });
   }
 
-  private async handleTalk(ws: ServerWebSocket<unknown>, residentId: string, text: string): Promise<void> {
+  private async handleTalk(ws: ServerWebSocket<unknown>, residentId: string, text: string, evidenceRecorded = false): Promise<void> {
     const resident = this.world.residents.get(residentId);
     const raw = this.roster.get(residentId);
     if (!resident || !raw) {
@@ -1016,13 +1038,13 @@ export class Game {
         context,
         ...guidance,
         "Reply with dialogue only. Do not use JSON, do not mention clue ids, and do not explain your reasoning.",
-        "Voice: plain, short, concrete. One or two sentences. No em dashes. No assistant talk.",
+        "Say what this person would say to this question, given who is asking and who else can hear. Make the answer useful or let them refuse plainly. Do not turn it into a speech or end with a courtesy question. If they mention a clue, say only what they actually know.",
       ].join("\n");
       const structuredSystem = [
         context,
         ...guidance,
         "When you choose to tell the player something from your knowledge list, include its id in 'disclosed'. Disclose at most two items, and only ones that genuinely answer what was asked. Otherwise 'disclosed' is empty.",
-        "Voice: plain, short, concrete. One or two sentences. No em dashes. No assistant talk.",
+        "Say what this person would say to this question, given who is asking and who else can hear. Make the answer useful or let them refuse plainly. Do not turn it into a speech or end with a courtesy question. If they mention a clue, say only what they actually know.",
       ].join("\n");
 
       const compose = (response: string) => {
@@ -1037,99 +1059,43 @@ export class Game {
       let reply = "";
       let disclosed: string[] = [];
 
-      const useStream = this.config.streamDialogue !== false && typeof this.provider.stream === "function";
-      if (useStream) {
-        const turnId = crypto.randomUUID();
-        ws.send(JSON.stringify({
-          kind: "dialogue.start",
-          turnId,
-          residentId,
-          residentName: raw.name,
-        }));
-        let streamed = opening ? opening + " " : "";
-        if (streamed) ws.send(JSON.stringify({kind:"dialogue.delta",turnId,residentId,text:streamed}));
+      const canReply = () => !this.dismissed.has(residentId) &&
+        chebyshev(resident.tile, this.player.tile) <= 9;
+      const sendLine = (line: string) => ws.send(JSON.stringify({
+        kind: "dialogue", speakerId: residentId, speakerName: raw.name, text: line,
+      }));
+      if (this.config.streamDialogue !== false && this.provider.stream) {
         try {
-          const result = await this.provider.stream!(
-            {
-              label: residentId,
-              system: streamingSystem,
-              messages,
-              maxTokens: 500,
-              temperature: 0.75,
-              reasoningEffort: this.config.reasoningEffort,
-            },
-            (delta) => {
-              if (this.dismissed.has(residentId)) return;
-              if (opening) return;
-              streamed += delta;
-              ws.send(JSON.stringify({
-                kind: "dialogue.delta",
-                turnId,
-                residentId,
-                text: delta,
-              }));
-            },
-          );
-          if (this.dismissed.has(residentId)) {
-            this.dismissed.delete(residentId);
-            return;
-          }
-          reply = cleanDialogue(compose(result.value || streamed));
-          if (opening && reply.length > opening.length) {
-            ws.send(JSON.stringify({kind:"dialogue.delta",turnId,residentId,text:reply.slice(opening.length).trimStart()}));
-          }
+          // Keep network streaming for providers that prefer it, but show only the
+          // completed line. Token boundaries are not a character's speaking rhythm.
+          const result = await this.provider.stream({
+            label: residentId, system: streamingSystem, messages,
+            maxTokens: 500, temperature: 0.65, reasoningEffort: this.config.reasoningEffort,
+          }, () => {});
+          reply = cleanDialogue(compose(result.value), raw.name);
+          if (!canReply()) return;
           if (reply) {
-            ws.send(JSON.stringify({ kind: "dialogue.end", turnId, residentId, text: reply }));
-            ws.send(JSON.stringify({
-              kind: "dialogue",
-              speakerId: residentId,
-              speakerName: raw.name,
-              text: reply,
-            }));
+            sendLine(reply);
             disclosed = opening ? [] : await this.extractDisclosures(residentId, raw, reply, knowledge);
           }
         } catch (error) {
           console.error("Dialogue stream failed:", (error as Error).message);
-          if (this.dismissed.has(residentId)) return;
-          if (streamed.trim()) {
-            reply = cleanDialogue(streamed.trim());
-            ws.send(JSON.stringify({ kind: "dialogue.end", turnId, residentId, text: reply }));
-            ws.send(JSON.stringify({
-              kind: "dialogue",
-              speakerId: residentId,
-              speakerName: raw.name,
-              text: reply,
-            }));
-            disclosed = opening ? [] : await this.extractDisclosures(residentId, raw, reply, knowledge);
-          }
         }
       }
-
+      if (!canReply()) return;
       if (!reply) {
         const result = await this.provider.complete<Reply>({
-          label: residentId,
-          system: structuredSystem,
-          messages,
-          responseSchema: replySchema,
-          maxTokens: 500,
-          temperature: 0.75,
-          reasoningEffort: this.config.reasoningEffort,
+          label: residentId, system: structuredSystem, messages, responseSchema: replySchema,
+          maxTokens: 500, temperature: 0.65, reasoningEffort: this.config.reasoningEffort,
         });
-        if (this.dismissed.has(residentId)) {
-          this.dismissed.delete(residentId);
-          return;
-        }
-        reply = cleanDialogue(compose(result.value.reply));
+        if (!canReply()) return;
+        reply = cleanDialogue(compose(result.value.reply), raw.name);
+        if (!reply) throw new Error("Resident returned no usable dialogue.");
         disclosed = opening ? [] : result.value.disclosed;
-        ws.send(JSON.stringify({
-          kind: "dialogue",
-          speakerId: residentId,
-          speakerName: raw.name,
-          text: reply,
-        }));
+        sendLine(reply);
       }
 
-      if (this.dismissed.has(residentId) || chebyshev(resident.tile, this.player.tile) > 9) return;
+      if (!canReply()) return;
       this.applyReply(resident, raw, reply, disclosed, trust);
       this.remember(residentId, `${this.player.name}: “${text.slice(0,240)}” I answered: “${reply.slice(0,240)}”`, "player-exchange");
       if (activeIntention && !activeIntention.revealed) {
@@ -1155,15 +1121,19 @@ export class Game {
       if (meeting && /\b(yes|sure|agreed|deal|okay|alright|all right|i['’]ll (meet|be|come)|see you|count me in)\b/i.test(reply) &&
           !/\b(can['’]?t|cannot|won['’]?t|no|not coming)\b/i.test(reply)) {
         this.handleAction(ws, { kind: "action", action: "meet", residentId, ...meeting });
-      } else if (!meeting && /arthur|bike|bicycle|letter|ledger|mine|grant|archive|wednesday|i (saw|found|heard)|confide/i.test(text) && !text.trim().endsWith("?")) {
+      } else if (!evidenceRecorded && !meeting && /arthur|bike|bicycle|letter|ledger|mine|grant|archive|wednesday|i (saw|found|heard)|confide/i.test(text) && !text.trim().endsWith("?")) {
         this.hear("player", residentId, text.slice(0, 400), privateRequest);
       }
       this.broadcastStats();
       this.save();
     } catch (error) {
       console.error("Conversation failed:", residentId, (error as Error).message);
-      this.sendError(ws, `${raw.name} didn’t catch that. Try again.`);
+      if (!this.dismissed.has(residentId) && chebyshev(resident.tile, this.player.tile) <= 9) {
+        ws.send(JSON.stringify({ kind: "conversation.ended", residentId, reason: "unavailable" }));
+        this.sendError(ws, `${raw.name} did not answer. Try again.`);
+      }
     } finally {
+      this.dismissed.delete(residentId);
       this.busy.delete(residentId);
       if (this.busy.size === 0) this.world.clock.setConversationDilation(false);
       resident.state.status = resident.move ? "acting" : "idle";
@@ -1299,7 +1269,9 @@ export class Game {
       }
       return;
     }
-    const matches = OBSERVATIONS.filter(entry => entry.locationId === locationId && entry.pattern.test(target));
+    const lookAtLibrary = locationId === "library" && /^(around|look|look around)$/i.test(target.trim());
+    const matches = OBSERVATIONS.filter(entry => entry.locationId === locationId &&
+      (entry.pattern.test(target) || (lookAtLibrary && entry.clueId === "bicycle-behind-library")));
     const match = matches.find(entry => !this.discovered.has(entry.clueId) &&
       this.canInterpret(entry.clueId)) ??
       matches.find(entry => !this.discovered.has(entry.clueId)) ?? matches[0];
@@ -1430,7 +1402,7 @@ export class Game {
     }
     if (this.conclusions.at(-1) === chosen.id) return this.notice("That is already your conclusion.");
     if (chosen.id === "resident-led-discovery" && this.life.search.stage !== "reported") {
-      this.hear("player","dana-whitlock","The boot prints and the lighthouse sighting both lead to the north trail. Please search it.",false);
+      this.hear("player", "dana-whitlock", "The boot prints lead to the north trail. Please search it.", false, undefined, "trail-boot-prints");
       this.addJournal({kind:"note",text:"You filed a request for a search. Dana needs to check the trail before she can file a report."});
       this.save();
       return this.notice("Search requested. Check back at the sheriff’s office.");
@@ -2065,13 +2037,13 @@ export class Game {
     }, at);
   }
 
-  private hear(source: string, listener: string, text: string, confidential: boolean, parent?: number): void {
+  private hear(source: string, listener: string, text: string, confidential: boolean, parent?: number, clueId?: string): void {
     const origin = parent === undefined ? undefined : this.life.accounts[parent];
     const confidence = origin
       ? Math.max(0.1, origin.confidence * (0.69 + (this.relationships.get(listener)?.get(source) ?? 0) * 0.24))
       : Math.min(0.95, 0.58 + (this.trust.get(listener) ?? 0) * 0.3);
     const at = this.world.clock.currentGameMinutes;
-    this.life.accounts.push({ source, listener, text, at, confidence, private: confidential, parent });
+    this.life.accounts.push({ source, listener, text, at, confidence, private: confidential, parent, clueId });
     this.updateBelief(listener, text, confidence, source, at, confidential);
     const speaker = this.roster.get(source)?.name ?? this.player.name;
     this.remember(listener, `${speaker} told me${confidential ? " in confidence" : ""}: “${text}”`, confidential ? "private" : "account");
@@ -2666,14 +2638,16 @@ export class Game {
     this.updateCircumstances(now);
     const search = this.life.search;
     if (search.stage === "reported" || now < search.next) return;
-    const lead = this.life.accounts.some(a => a.listener === "dana-whitlock" &&
-      /arthur|bike|bicycle|north trail|shaft/i.test(a.text));
+    const evidence = this.life.accounts.filter(a => a.source === "player" && a.listener === "dana-whitlock" &&
+      a.clueId && this.discovered.has(a.clueId));
+    const lead = evidence.length > 0;
+    const trailLead = evidence.some(a => a.clueId === "trail-boot-prints");
     const conclusion = this.conclusions.at(-1);
     if (search.stage === "quiet") {
       if (!lead && (day < 1 || hour < 9 || hour > 17)) return;
       if (conclusion === "sheriff-closes-the-file" && !lead) return;
       if (conclusion === "he-left-town" && !lead && day < 4) return;
-      search.stage = lead ? "trail" : "statement";
+      search.stage = trailLead ? "trail" : "statement";
     }
     const stage = search.stage;
     const witness = stage === "statement";

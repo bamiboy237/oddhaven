@@ -1182,7 +1182,7 @@ export function Onboarding(props: { onClose: () => void }) {
         <div className="title-mark">Oddhaven</div>
         <h2>Getting around</h2>
         <p>
-          Ask around about Arthur or spend some time exploring. Use your journal to keep track of what you find.
+          People say Arthur left town on Tuesday. If you want to find out more, start at the library. Use your journal to keep track of what you find.
         </p>
         <ul>
           <li>Click a resident, then choose Talk.</li>

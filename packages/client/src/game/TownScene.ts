@@ -3,6 +3,7 @@ import type { ResidentMeta } from "@oddhaven/shared";
 import { net } from "../net.js";
 import { bus } from "../bus.js";
 import { weatherFor } from "../life.js";
+import { FIRST_BEAT_MS, REPLY_HOLD_MS, nextCharacterDelay } from "../dialoguePace.js";
 
 const TILE = 32;
 const SCALE = 1;
@@ -29,11 +30,7 @@ interface Bubble {
   width: number;
   height: number;
   thinking: boolean;
-  streaming?: boolean;
-  pending: string;
-  streamDone?: boolean;
   timer?: Phaser.Time.TimerEvent;
-  revealTimer?: Phaser.Time.TimerEvent;
   hold?: Phaser.Time.TimerEvent;
   cueTween?: Phaser.Tweens.Tween;
 }
@@ -441,28 +438,16 @@ export class TownScene extends Phaser.Scene {
       }
       return;
     }
-    if (message.kind === "dialogue.start") {
-      this.startStreamBubble(message.residentId as string);
-      return;
-    }
-    if (message.kind === "dialogue.delta") {
-      this.appendStreamBubble(message.residentId as string, message.text as string);
-      return;
-    }
-    if (message.kind === "dialogue.end") {
-      this.endStreamBubble(message.residentId as string, message.text as string);
-      this.heardLine(
-        message.residentId as string,
-        String(message.residentName ?? this.meta.get(message.residentId as string)?.name ?? ""),
-        message.text as string,
-      );
+    if (message.kind === "conversation.ended") {
+      const id = message.residentId as string;
+      if (this.bubbles.get(id)?.thinking || message.reason === "dismissed") this.destroyBubble(id);
       return;
     }
     if (message.kind === "dialogue") {
       const id = message.speakerId as string;
       const text = message.text as string;
       const existing = this.bubbles.get(id);
-      if (existing && (existing.streaming || existing.full === text)) return;
+      if (existing && !existing.thinking && existing.full === text) return;
       this.showBubble(id, text);
       this.heardLine(id, String(message.speakerName ?? this.meta.get(id)?.name ?? ""), text);
       return;
@@ -867,7 +852,7 @@ export class TownScene extends Phaser.Scene {
     );
   }
 
-  private showBubble(id: string, text: string, duration = 15000, thinking = false): void {
+  private showBubble(id: string, text: string, duration = REPLY_HOLD_MS, thinking = false): void {
     const character = this.characters.get(id);
     if (!character) return;
     if (!this.isNearPlayer(character) && id !== this.selectedId) return;
@@ -919,7 +904,6 @@ export class TownScene extends Phaser.Scene {
       width,
       height,
       thinking,
-      pending: "",
     };
     this.bubbles.set(id, bubble);
     this.layoutBubble(bubble);
@@ -932,133 +916,23 @@ export class TownScene extends Phaser.Scene {
       return;
     }
 
-    bubble.timer = this.time.addEvent({
-      delay: 32,
-      loop: true,
-      callback: () => {
-        const current = this.bubbles.get(id);
-        if (!current) return;
-        if (current.shown >= current.full.length) {
-          current.timer?.remove();
-          current.timer = undefined;
-          this.showCue(current);
-          current.hold = this.time.delayedCall(duration, () => this.fadeBubble(id));
-          return;
-        }
-        current.shown = Math.min(current.full.length, current.shown + 1);
-        current.text.setText(current.full.slice(0, current.shown));
-      },
-    });
+    const reveal = () => {
+      if (this.bubbles.get(id) !== bubble) return;
+      bubble.shown++;
+      bubble.text.setText(bubble.full.slice(0, bubble.shown));
+      if (bubble.shown >= bubble.full.length) {
+        bubble.timer = undefined;
+        this.showCue(bubble);
+        bubble.hold = this.time.delayedCall(duration, () => this.fadeBubble(id));
+        return;
+      }
+      bubble.timer = this.time.delayedCall(nextCharacterDelay(bubble.full, bubble.shown), reveal);
+    };
+    bubble.timer = this.time.delayedCall(FIRST_BEAT_MS, reveal);
   }
 
   private displayText(text: string): string {
     return text.length > 300 ? text.slice(0, 297) + "..." : text;
-  }
-
-  private startStreamBubble(id: string): void {
-    const character = this.characters.get(id);
-    if (!character) return;
-    if (!this.isNearPlayer(character) && id !== this.selectedId) return;
-    this.destroyBubble(id);
-    const container = this.add
-      .container(character.sprite.x, character.sprite.y - character.sprite.displayHeight - 10)
-      .setDepth(9500);
-    const background = this.add.graphics();
-    const nameText = this.add.text(0, 0, (this.meta.get(id)?.name ?? "").toUpperCase(), {
-      fontFamily: "ui-monospace, Menlo, monospace",
-      fontSize: "8px",
-      color: "#7a6d58",
-    });
-    const text = this.add.text(0, 0, "", {
-      fontFamily: "Georgia, serif",
-      fontSize: "13px",
-      color: "#1d1a16",
-      wordWrap: { width: 202, useAdvancedWrap: true },
-      lineSpacing: 2,
-    });
-    const cue = this.add.text(0, 0, "▾", {
-      fontFamily: "Georgia, serif",
-      fontSize: "11px",
-      color: "#7a6d58",
-    }).setVisible(false);
-    container.add([background, nameText, text, cue]);
-    const bubble: Bubble = {
-      container,
-      background,
-      nameText,
-      text,
-      cue,
-      full: "",
-      shown: 0,
-      width: 78,
-      height: 34,
-      thinking: false,
-      streaming: true,
-      pending: "",
-      streamDone: false,
-    };
-    this.bubbles.set(id, bubble);
-    this.layoutBubble(bubble);
-  }
-
-  private appendStreamBubble(id: string, chunk: string): void {
-    let bubble = this.bubbles.get(id);
-    if (!bubble) {
-      this.startStreamBubble(id);
-      bubble = this.bubbles.get(id);
-    }
-    if (!bubble) return;
-    bubble.pending += chunk;
-    if (bubble.revealTimer) return;
-    // Reveal at a readable typewriter pace instead of the provider's burst rate.
-    bubble.revealTimer = this.time.addEvent({
-      delay: 24,
-      loop: true,
-      callback: () => {
-        const current = this.bubbles.get(id);
-        if (!current) return;
-        if (current.pending.length > 0) {
-          current.full += current.pending.slice(0, 1);
-          current.pending = current.pending.slice(1);
-          current.shown = current.full.length;
-          current.text.setText(this.displayText(current.full));
-          this.layoutBubble(current);
-          return;
-        }
-        if (current.streamDone) {
-          current.revealTimer?.remove();
-          current.revealTimer = undefined;
-          this.showCue(current);
-          current.hold = this.time.delayedCall(15000, () => this.fadeBubble(id));
-        }
-      },
-    });
-  }
-
-  private endStreamBubble(id: string, text: string): void {
-    const bubble = this.bubbles.get(id);
-    if (!bubble) {
-      if (text) this.showBubble(id, text);
-      return;
-    }
-    const known = bubble.full + bubble.pending;
-    if (text && text !== known) {
-      if (text.startsWith(known)) bubble.pending += text.slice(known.length);
-      else {
-        bubble.full = text;
-        bubble.pending = "";
-        bubble.shown = text.length;
-        bubble.text.setText(this.displayText(text));
-        this.layoutBubble(bubble);
-      }
-    }
-    bubble.streaming = false;
-    bubble.streamDone = true;
-    if (!bubble.revealTimer && bubble.pending.length === 0) {
-      this.showCue(bubble);
-      bubble.hold?.remove();
-      bubble.hold = this.time.delayedCall(15000, () => this.fadeBubble(id));
-    }
   }
 
   private layoutBubble(bubble: Bubble): void {
@@ -1113,7 +987,7 @@ export class TownScene extends Phaser.Scene {
         other.width,
         other.height,
       );
-      if (Phaser.Geom.Rectangle.Overlaps(currentRect, otherRect)) this.fadeBubble(otherId);
+      if (otherId !== this.selectedId && Phaser.Geom.Rectangle.Overlaps(currentRect, otherRect)) this.fadeBubble(otherId);
     }
   }
 
@@ -1121,7 +995,6 @@ export class TownScene extends Phaser.Scene {
     const bubble = this.bubbles.get(id);
     if (!bubble) return;
     bubble.timer?.remove();
-    bubble.revealTimer?.remove();
     bubble.hold?.remove();
     bubble.cueTween?.stop();
     bubble.container.destroy();
@@ -1136,7 +1009,7 @@ export class TownScene extends Phaser.Scene {
       alpha: 0,
       y: bubble.container.y - 6,
       duration: 350,
-      onComplete: () => this.destroyBubble(id),
+      onComplete: () => { if (this.bubbles.get(id) === bubble) this.destroyBubble(id); },
     });
   }
 

@@ -91,12 +91,12 @@ describe("Game", () => {
     expect(String(error!.message)).toContain("too far");
   });
 
-  test("walking to the library and inspecting the bicycle records an observation", async () => {
+  test("looking around the library discovers the bicycle without a magic word", async () => {
     const { game, ws, sent } = makeGame();
     await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "library" }));
     expect(playerAt(game, "library")).toBe(true);
 
-    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "bicycle behind the library" }));
+    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "around" }));
     const observation = sent.filter((message) => message.kind === "observation").at(-1);
     expect(observation).toBeDefined();
     expect(String(observation!.text).toLowerCase()).toContain("bicycle");
@@ -104,6 +104,26 @@ describe("Game", () => {
     const journal = sent.filter((message) => message.kind === "journal");
     const entries = journal.flatMap((message) => message.entries as Array<{ kind: string; clueId?: string }>);
     expect(entries.some((entry) => entry.clueId === "bicycle-behind-library")).toBe(true);
+  });
+
+  test("showing a journal clue records the evidence privately even if dialogue is unavailable", async () => {
+    const { game, ws, sent } = makeGame();
+    await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "library" }));
+    expect(playerAt(game, "library")).toBe(true);
+    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "around" }));
+    const entry = game["journal"].find(item => item.clueId === "bicycle-behind-library")!;
+    const dana = game.world.residents.get("dana-whitlock")!;
+    dana.tile = [...game["player"].tile];
+
+    await game.handleMessage(ws, JSON.stringify({ kind: "present-evidence", to: "dana-whitlock", entryId: "not-in-journal", private: true }));
+    expect(game["life"].accounts).toHaveLength(0);
+    await game.handleMessage(ws, JSON.stringify({ kind: "present-evidence", to: "dana-whitlock", entryId: entry.id, private: true }));
+    expect(game["life"].accounts).toHaveLength(1);
+    expect(game["life"].accounts[0]).toMatchObject({
+      listener: "dana-whitlock", clueId: "bicycle-behind-library", private: true,
+    });
+    expect(sent.some(message => message.kind === "conversation.ended" && message.reason === "unavailable")).toBe(true);
+    expect(game["busy"].has("dana-whitlock")).toBe(false);
   });
 
   test("a resident discloses only what they know", async () => {
