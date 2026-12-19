@@ -40,6 +40,12 @@ export const clientMessageSchema = z.discriminatedUnion("kind", [
     invitationId: z.string().optional(),
     text: z.string().trim().min(1).max(400).optional(),
   }),
+  z.object({
+    kind: z.literal("present-evidence"),
+    to: z.string().min(1),
+    entryId: z.string().min(1),
+    private: z.boolean(),
+  }),
   /** Ask a resident about a specific claim, present an object or accuse. */
   z.object({
     kind: z.literal("confront"),
@@ -147,7 +153,7 @@ export const serverMessageSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("conversation.ended"),
     residentId: z.string(),
-    reason: z.enum(["dismissed", "walked-away"]),
+    reason: z.enum(["dismissed", "walked-away", "unavailable"]),
   }),
   z.object({ kind: z.literal("journal"), entries: z.array(journalEntrySchema) }),
   z.object({ kind: z.literal("radio"), segments: z.array(radioSegmentSchema) }),

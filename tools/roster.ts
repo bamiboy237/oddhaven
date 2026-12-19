@@ -1,7 +1,7 @@
 /**
  * Roster generator: 50 residents across 20 households, with routines derived
  * from their work, and case knowledge assigned per person. Emits the engine
- * seed plus the server-side cast file.
+ * seed used by the engine and server.
  *
  *   bun run tools/roster.ts
  */
@@ -265,9 +265,8 @@ const output = {
 
 const json = JSON.stringify(output, null, 2);
 const root = new URL("..", import.meta.url).pathname;
-mkdirSync(`${root}packages/server/src/data`, { recursive: true });
-Bun.write(`${root}packages/server/src/data/residents.json`, json);
-Bun.write(`${root}packages/shared/src/data/residents.json`, json);
+mkdirSync(`${root}packages/shared/src/data`, { recursive: true });
+await Bun.write(`${root}packages/shared/src/data/residents.json`, json);
 
 // Sanity checks.
 const ids = new Set(residents.map((r) => r.id));

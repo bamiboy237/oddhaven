@@ -1,5 +1,9 @@
 import { Game } from "./game.js";
 
+const port = Number(process.env.ODDHAVEN_PORT ?? 8787);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Invalid ODDHAVEN_PORT.");
+
+const debug = process.env.ODDHAVEN_DEBUG === "true";
 const game = new Game();
 game.start();
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
@@ -9,20 +13,20 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
   });
 }
 
-const port = Number(process.env.ODDHAVEN_PORT ?? 8787);
-
 const server = Bun.serve({
   port,
   fetch(request, server) {
     const url = new URL(request.url);
-    if (url.pathname === "/dev") {
+    if (debug && url.pathname === "/dev") {
       return Response.json(game.devState());
     }
     if (url.pathname === "/health") {
       return new Response("ok");
     }
-    if (server.upgrade(request)) return undefined;
-    return new Response("Oddhaven world engine. Connect over WebSocket.", { status: 200 });
+    if (url.pathname === "/ws" || url.pathname === "/") {
+      if (server.upgrade(request)) return undefined;
+    }
+    return new Response("Not found", { status: 404 });
   },
   websocket: {
     open(ws) {

@@ -1,62 +1,28 @@
-import { describe, expect, test } from "bun:test";
-import { z } from "zod";
-import { npcActionSchema } from "@oddhaven/shared";
-import { MockProvider, exampleFor } from "../src/providers/mock.js";
+import { expect, test } from "bun:test";
 import { loadConfig } from "../src/config.js";
 
-describe("provider layer", () => {
-  test("mock provider returns schema-valid structured output", async () => {
-    const provider = new MockProvider();
-    const result = await provider.complete({
-      label: "eleanor-voss",
-      system: "test",
-      messages: [{ role: "user", content: "decide" }],
-      responseSchema: npcActionSchema,
-    });
-    expect(npcActionSchema.safeParse(result.value).success).toBe(true);
-  });
+const env = {
+  ODDHAVEN_API_BASE_URL: "https://models.example/api/v1/",
+  ODDHAVEN_MODEL: "configured-model",
+};
 
-  test("mock fixtures override the default example by label prefix", async () => {
-    const provider = new MockProvider({
-      "james-reed": { kind: "move_to", destination: "pier" },
-    });
-    const result = await provider.complete({
-      label: "james-reed:decision",
-      system: "test",
-      messages: [{ role: "user", content: "decide" }],
-      responseSchema: npcActionSchema,
-    });
-    expect(result.value).toEqual({ kind: "move_to", destination: "pier" });
-  });
+test("startup requires an explicit endpoint and model", () => {
+  expect(() => loadConfig({})).toThrow(/ODDHAVEN_API_BASE_URL.*ODDHAVEN_MODEL/);
+  expect(() => loadConfig({ ...env, ODDHAVEN_MODEL: " " })).toThrow(/ODDHAVEN_MODEL/);
+});
 
-  test("exampleFor handles nested objects, unions and enums", () => {
-    const schema = z.object({
-      kind: z.enum(["a", "b"]),
-      nested: z.object({ n: z.number(), flag: z.boolean().optional() }),
-      items: z.array(z.string()),
-    });
-    const example = exampleFor(schema) as Record<string, unknown>;
-    expect(example.kind).toBe("a");
-    expect(example.items).toEqual(["mock"]);
-    expect((example.nested as Record<string, unknown>).n).toBe(1);
-  });
+test("configuration uses the supplied model and normalizes the base URL", () => {
+  const config = loadConfig({ ...env, ODDHAVEN_DB: "./town.sqlite", ODDHAVEN_JSON_MODE: "object" });
+  expect(config.baseUrl).toBe("https://models.example/api/v1");
+  expect(config.model).toBe("configured-model");
+  expect(config.dbPath).toBe("./town.sqlite");
+  expect(config.jsonMode).toBe("object");
+  expect(config.apiKey).toBeUndefined();
+  expect(config.embeddingModel).toBeUndefined();
+  expect(config.reasoningEffort).toBeUndefined();
+});
 
-  test("config requires a key for the selected real provider", () => {
-    expect(() =>
-      loadConfig({ ODDHAVEN_PROVIDER: "fireworks" }),
-    ).toThrow(/FIREWORKS_API_KEY/);
-    expect(() =>
-      loadConfig({ ODDHAVEN_PROVIDER: "deepseek" }),
-    ).toThrow(/DEEPSEEK_API_KEY/);
-    const config = loadConfig({ ODDHAVEN_PROVIDER: "mock" });
-    expect(config.model).toBe("mock");
-  });
-
-  test("fireworks defaults to the standard flash route", () => {
-    const config = loadConfig({
-      ODDHAVEN_PROVIDER: "fireworks",
-      FIREWORKS_API_KEY: "fw_test",
-    });
-    expect(config.model).toBe("firerouter");
-  });
+test("invalid API configuration reports field names without printing secrets", () => {
+  expect(() => loadConfig({ ...env, ODDHAVEN_API_BASE_URL: "https://secret@models.example/v1" }))
+    .toThrow(/^Invalid or missing configuration: ODDHAVEN_API_BASE_URL\. See \.env\.example\.$/);
 });

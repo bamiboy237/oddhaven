@@ -3,22 +3,21 @@ import { rmSync } from "node:fs";
 import type { ServerWebSocket } from "bun";
 import { findLocation, loadTiledMap, nearestWalkableTile } from "@oddhaven/engine";
 import { Game } from "../src/game.js";
-import { MockProvider } from "../src/providers/mock.js";
 import type { ServerConfig } from "../src/config.js";
-import townJson from "../src/data/town.json";
-import residentsJson from "../src/data/residents.json";
+import townJson from "../../client/public/assets/town.json";
+import residentsJson from "../../shared/src/data/residents.json";
 
 type Sent = Array<Record<string, unknown>>;
 
-function makeGame(fixtures: Record<string, unknown> = {}, dbPath = ":memory:"): { game: Game; ws: ServerWebSocket<unknown>; sent: Sent } {
+function makeGame(dbPath = ":memory:"): { game: Game; ws: ServerWebSocket<unknown>; sent: Sent } {
   const config: ServerConfig = {
-    provider: "mock",
-    model: "mock",
+    baseUrl: "http://127.0.0.1:1",
+    model: "unused",
     maxConcurrency: 1,
     reasoningEffort: "none",
     dbPath,
   };
-  const game = new Game(config, new MockProvider(fixtures));
+  const game = new Game(config);
   const sent: Sent = [];
   const ws = {
     send: (data: string) => sent.push(JSON.parse(data) as Record<string, unknown>),
@@ -92,12 +91,12 @@ describe("Game", () => {
     expect(String(error!.message)).toContain("too far");
   });
 
-  test("walking to the library and inspecting the bicycle records an observation", async () => {
+  test("looking around the library discovers the bicycle without a magic word", async () => {
     const { game, ws, sent } = makeGame();
     await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "library" }));
     expect(playerAt(game, "library")).toBe(true);
 
-    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "bicycle behind the library" }));
+    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "around" }));
     const observation = sent.filter((message) => message.kind === "observation").at(-1);
     expect(observation).toBeDefined();
     expect(String(observation!.text).toLowerCase()).toContain("bicycle");
@@ -107,19 +106,33 @@ describe("Game", () => {
     expect(entries.some((entry) => entry.clueId === "bicycle-behind-library")).toBe(true);
   });
 
-  test("a resident discloses only what they know", async () => {
-    const { game, ws, sent } = makeGame({
-      "june-okafor": { reply: "He had a folder under his arm and would not meet my eye.", disclosed: ["cafe-tuesday-folder", "forged-grant"] },
-    });
-    await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "cafe" }));
-    expect(playerAt(game, "cafe")).toBe(true);
-    // Let June finish her walk to work.
-    for (let i = 0; i < 200; i++) game.advance(100);
+  test("showing a journal clue records the evidence privately even if dialogue is unavailable", async () => {
+    const { game, ws, sent } = makeGame();
+    await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "library" }));
+    expect(playerAt(game, "library")).toBe(true);
+    await game.handleMessage(ws, JSON.stringify({ kind: "inspect", target: "around" }));
+    const entry = game["journal"].find(item => item.clueId === "bicycle-behind-library")!;
+    const dana = game.world.residents.get("dana-whitlock")!;
+    dana.tile = [...game["player"].tile];
 
-    await game.handleMessage(ws, JSON.stringify({ kind: "say", to: "june-okafor", text: "Did you see Arthur that week?" }));
-    const dialogue = sent.filter((message) => message.kind === "dialogue").at(-1);
-    expect(dialogue).toBeDefined();
-    expect(String(dialogue!.text)).toContain("folder");
+    await game.handleMessage(ws, JSON.stringify({ kind: "present-evidence", to: "dana-whitlock", entryId: "not-in-journal", private: true }));
+    expect(game["life"].accounts).toHaveLength(0);
+    await game.handleMessage(ws, JSON.stringify({ kind: "present-evidence", to: "dana-whitlock", entryId: entry.id, private: true }));
+    expect(game["life"].accounts).toHaveLength(1);
+    expect(game["life"].accounts[0]).toMatchObject({
+      listener: "dana-whitlock", clueId: "bicycle-behind-library", private: true,
+    });
+    expect(sent.some(message => message.kind === "conversation.ended" && message.reason === "unavailable")).toBe(true);
+    expect(game["busy"].has("dana-whitlock")).toBe(false);
+  });
+
+  test("a resident discloses only what they know", async () => {
+    const { game, sent } = makeGame();
+    const id = "june-okafor";
+    game["applyReply"](
+      game.world.residents.get(id)!, game["roster"].get(id)!,
+      "He had a folder under his arm.", ["cafe-tuesday-folder", "forged-grant"], 0.3,
+    );
 
     const entries = sent
       .filter((message) => message.kind === "journal")
@@ -152,24 +165,16 @@ describe("Game", () => {
   });
 
   test("a conclusion requires evidence, then records to the journal", async () => {
-    const { game, ws, sent } = makeGame({
-      "eleanor-voss": { reply: "Arthur left on Tuesday. That is all I will say.", disclosed: ["eleanor-departure-claim"] },
-      "cora-reed": { reply: "He took the early bus, everyone knows that.", disclosed: ["cora-rumor"] },
-    });
-
+    const { game, ws, sent } = makeGame();
     await game.handleMessage(ws, JSON.stringify({ kind: "conclude", text: "" }));
     expect(sent.some((message) => message.kind === "notice" && String(message.text).includes("enough evidence"))).toBe(true);
 
-    const home = residentsJson.residents.find(r => r.id === "eleanor-voss")!.homeLocationId;
-    await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: home }));
-    expect(playerAt(game, home)).toBe(true);
-    await game.handleMessage(ws, JSON.stringify({ kind: "say", to: "eleanor-voss", text: "Did Arthur leave on Tuesday?" }));
-    await game.handleMessage(ws, JSON.stringify({ kind: "move", destination: "market" }));
-    expect(playerAt(game, "market")).toBe(true);
-    // Cora's market shift starts at 08:00; advance past it.
-    for (let i = 0; i < 1800; i++) game.advance(100);
-
-    await game.handleMessage(ws, JSON.stringify({ kind: "say", to: "cora-reed", text: "What do you know about Arthur?" }));
+    for (const [id, clue, reply] of [
+      ["eleanor-voss", "eleanor-departure-claim", "Arthur left on Tuesday."],
+      ["cora-reed", "cora-rumor", "He took the early bus."],
+    ]) {
+      game["applyReply"](game.world.residents.get(id)!, game["roster"].get(id)!, reply, [clue], 0.5);
+    }
     await game.handleMessage(ws, JSON.stringify({ kind: "conclude", text: "list" }));
     const listNotice = sent.filter((message) => message.kind === "notice" && String(message.text).includes("You could argue")).at(-1);
     expect(listNotice).toBeDefined();
@@ -186,12 +191,12 @@ describe("Game", () => {
 
   test("a save resumes the clock and the journal", async () => {
     const dbPath = `/tmp/oddhaven-test-${crypto.randomUUID()}.sqlite`;
-    const first = makeGame({}, dbPath);
+    const first = makeGame(dbPath);
     for (let i = 0; i < 120; i++) first.game.advance(100);
     await first.game.handleMessage(first.ws, JSON.stringify({ kind: "journal", note: "Restored note" }));
     first.game.save();
 
-    const second = makeGame({}, dbPath);
+    const second = makeGame(dbPath);
     const welcome = second.sent.find((message) => message.kind === "welcome")!;
     expect(Number(welcome.gameMinutes)).toBeGreaterThan(7 * 60);
     expect((welcome.journal as Array<{ text: string }>).some((entry) => entry.text === "Restored note")).toBe(true);

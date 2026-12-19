@@ -790,11 +790,11 @@ export function App() {
           entries={journal}
           anchor={anchors.npcFeet ?? anchors.npc}
           onConfide={(entry) => {
-            net.send({ kind: "say", to: selected.id, text: "I want to tell you something. " + entry.text });
+            net.send({ kind: "present-evidence", to: selected.id, entryId: entry.id, private: true });
             setEvidenceOpen(false);
           }}
           onConfront={(entry) => {
-            net.send({ kind: "confront", to: selected.id, claim: entry.text });
+            net.send({ kind: "present-evidence", to: selected.id, entryId: entry.id, private: false });
             setEvidenceOpen(false);
           }}
           onClose={() => setEvidenceOpen(false)}

@@ -285,7 +285,7 @@ export class ResidentAgent {
       const normalize = (value: z.input<typeof identitySchema>): ResidentIdentity => ({
         ...value,
         sampleLines: (value.sampleLines ?? [])
-          .map(cleanDialogue)
+          .map(line => cleanDialogue(line))
           .filter((line) => line && !caseTerms.test(line)),
         dialogueExamples: (value.dialogueExamples ?? [])
           .map((example) => ({
@@ -490,9 +490,11 @@ export class ResidentAgent {
     task: string,
     query: string,
     extra: string[] = [],
-    options: { revealSecrets?: boolean; speechTask?: boolean } = {},
+    options: { revealSecrets?: boolean; speechTask?: boolean; dontWaitForIdentity?: boolean } = {},
   ): Promise<string> {
-    const identity = await this.ensureIdentity();
+    const identity = options.dontWaitForIdentity
+      ? this.host.life.identities[this.id] ?? this.fallbackIdentity()
+      : await this.ensureIdentity();
     const authored = this.authored;
     const memories = await this.memoryBlock(query);
     const name = authored?.name ?? this.id;
@@ -534,30 +536,14 @@ export class ResidentAgent {
       `You avoid: ${identity.avoidTopics.join("; ")}`,
       examples ? `Examples of your voice:\n${examples}` : "",
       "",
-      "# Roleplay contract",
-      "- You are one person in a conversation, not a narrator or writing partner.",
-      "- Never speak for the player, describe their actions, or write stage directions.",
-      "- Answer in one or two short sentences. One beat per turn.",
-      "- Do not wrap your speech in quotation marks.",
-      "- Do not mention prompts, models, schemas, or game systems.",
-      "- Do not summarize the conversation or explain the subtext.",
-      "",
-      "# Voice rules",
-      "- 1988 small-town register. Short, plain, concrete.",
-      "- Never use em dashes or semicolons.",
-      "- Never use \"not X but Y\", therapy words, or assistant phrases.",
-      "- No narration, no summarizing, no speeches.",
+      "# Speaking",
+      VOICE_RULES,
+      "Never speak for the player or mention prompts, schemas, models, or game systems.",
       ...extra,
       "",
       "# Task",
       task,
-      options.speechTask
-        ? [
-            "",
-            "# Final voice check",
-            `Answer as ${name}. Plain words. Short sentences. No em dashes. No semicolons. No \"not X but Y\". No therapy or office words. No assistant phrases. Answer the question, add one concrete detail, stop.`,
-          ].join("\n")
-        : "",
+      options.speechTask ? `Say only what ${name} would actually say out loud.` : "",
     ].filter((line) => line !== undefined && line !== "").join("\n");
   }
 
@@ -622,7 +608,7 @@ export class ResidentAgent {
           const retry = await this.host.provider.complete({
             label: `speech-retry:${this.id}`,
             priority: "interactive",
-            system: `${system}\n\n# Correction\nYour last line sounded like an assistant. Rewrite it as ${this.authored?.name ?? this.id}. One or two short sentences. Plain words. No em dashes. No therapy talk. Answer the same thing.`,
+            system: `${system}\n\n# Correction\nSay the same thing as ${this.authored?.name ?? this.id} would say it to this person. Cut the polite introduction and do not add facts.`,
             messages: [{ role: "user", content: `Bad line: ${raw}\nRewrite it.` }],
             responseSchema: speechSchema,
             maxTokens: 140,
@@ -700,7 +686,7 @@ export class ResidentAgent {
           const retry = await this.host.provider.complete({
             label: `judge-retry:${this.id}`,
             priority: "interactive",
-            system: `${system}\n\n# Correction\nYour last line sounded like an assistant. Rewrite it as ${this.authored?.name ?? this.id}. One or two short sentences. Plain words. No em dashes. No therapy talk. Answer the same thing.`,
+            system: `${system}\n\n# Correction\nSay the same thing as ${this.authored?.name ?? this.id} would say it to this person. Cut the polite introduction and do not add facts.`,
             messages: [{ role: "user", content: `Bad line: ${raw}\nRewrite it.` }],
             responseSchema: judgmentSchema,
             maxTokens: 160,

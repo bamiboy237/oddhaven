@@ -12,7 +12,8 @@ class Net {
 
   connect(playerName: string): void {
     this.playerName = playerName;
-    const url = import.meta.env.VITE_WS_URL ?? `ws://${location.hostname}:8787`;
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const url = import.meta.env.VITE_WS_URL || `${protocol}//${location.host}/ws`;
     this.setStatus("connecting");
     const socket = new WebSocket(url);
     this.socket = socket;

@@ -8,10 +8,10 @@
 import { z } from "zod";
 import { npcActionSchema } from "@oddhaven/shared";
 import { loadConfig } from "./config.js";
-import { createProvider } from "./providers/index.js";
+import { ModelProvider } from "./model.js";
 
 const config = loadConfig();
-const provider = createProvider(config);
+const provider = new ModelProvider(config);
 
 const decisionSchema = z.object({
   reason: z.string(),

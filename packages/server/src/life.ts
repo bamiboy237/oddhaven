@@ -8,6 +8,7 @@ export type Account = {
   confidence: number;
   private: boolean;
   parent?: number;
+  clueId?: string;
 };
 
 /** The stable, model-generated character card for one resident. */
