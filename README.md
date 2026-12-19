@@ -1,8 +1,8 @@
 # Oddhaven
 
-Oddhaven is a living-town mystery RPG set in a small Oregon town in 1988. You’ve just inherited a house there. Arthur Bell is missing, and you can ask people about him, compare what they tell you, and decide what happened.
+Oddhaven is a mystery RPG set in a small Oregon town in 1988. You arrive in town to move into a house you recently inherited. By the time you get there, Arthur Bell, the night watchman at the observatory, has been missing for several days. Some residents say he left town on Tuesday, but others remember seeing him on Wednesday.
 
-The town has 50 autonomous residents with their own routines, memories, and relationships. If you want to talk to the librarian, you have to find her. If you tell someone a secret, they might tell someone else.
+You can look into what happened by talking to residents, visiting the places they mention, and keeping track of what you find in your journal. The town has 50 residents with their own schedules, memories, and relationships. You might have to wait until the librarian gets to work to speak with her, and something you tell one person can make its way to someone else before you hear it again.
 
 ![The town in Oddhaven](screenshots/26-town-overview.png)
 
